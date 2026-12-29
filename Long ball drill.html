@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long ball drill</title>
+<meta name="claude:search" content="A timed baseball trivia game about the biggest home run seasons in history. Players tap answers against a one or two minute clock, build streaks around the bases, and compete by challenge link, live lobby or passing the phone. Filters for era, team, league and position, with three difficulty levels. Looks like a sunny ballpark with a hand-operated scoreboard. Similar to a two-minute drill sports quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* One fixed daytime-ballpark palette in both themes: sky, wall green, chalk, clay, stitch red */
+:root{--sky:#86cdf0;--wall:#0e4536;--deep:#08302a;--chalk:#fff;--ink:#10241f;--soft:#4b5f59;--clay:#c8693d;--red:#d3222f;--line:#cfdad5;--disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--deep);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:32px}h3{font-size:22px}p{margin:0}
+button,input,select{font:600 16px/1.2 Barlow,"Segoe UI",system-ui,sans-serif;color:inherit;min-height:44px;border-radius:6px}
+button{cursor:pointer;border:2px solid var(--wall);background:#fff;padding:9px 16px}
+button:hover{background:#e6f1ec}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{border:2px solid #7d938c;background:#fff;padding:8px 10px;width:100%}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:#fff;font:900 26px/1 var(--disp);padding:15px 26px}.go:hover{background:#b01824}
+.wrap{max-width:1080px;margin:auto;padding-inline:16px}
+[hidden]{display:none!important}
+.num{font-family:var(--disp);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+.hero{position:relative;background:var(--sky);height:clamp(270px,40vw,430px);overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.board{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:min(92%,620px);background:var(--wall);border:6px solid #f4f8f6;outline:5px solid var(--deep);color:#fff;padding:16px 18px 14px;text-align:center}
+.board h1{font-size:clamp(40px,8vw,68px)}
+.board p{font-weight:500;margin-top:4px}
+.ball{animation:fly 1.1s cubic-bezier(.2,.7,.3,1) both}@keyframes fly{from{transform:translate(-420px,260px) scale(.4)}}
+</style>
+<div class="hero">
+<svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#4fb0e4"/><stop offset="1" stop-color="#c9ecf8"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#5a9b4d"/><stop offset="1" stop-color="#3e7f3c"/></linearGradient>
+<pattern id="crowd" width="26" height="18" patternUnits="userSpaceOnUse"><rect width="26" height="18" fill="#335f78"/><circle cx="5" cy="6" r="3.4" fill="#f1c9a5"/><rect x="1.500" y="9" width="7" height="8" rx="2" fill="#fff"/><circle cx="17" cy="8" r="3.400" fill="#8a5a3c"/><rect x="13.500" y="11" width="7" height="7" rx="2" fill="#d3222f"/></pattern></defs>
+<rect width="1200" height="430" fill="url(#g1)"/>
+<g fill="#fff" opacity=".9"><path d="M90 96q8-34 44-28 20-34 58-14 36-10 42 22 30 2 26 20z"/><path d="M850 70q8-26 36-22 18-24 46-8 30-6 34 16 22 2 18 14z"/></g>
+<path d="M0 250Q600 130 1200 250V430H0z" fill="#27506a"/><path d="M0 268Q600 150 1200 268V430H0z" fill="url(#crowd)"/>
+<path d="M0 236Q600 118 1200 236V252Q600 134 0 252z" fill="#f4f8f6"/>
+<g id="tw" fill="#33464f"><rect x="150" y="60" width="9" height="170"/><rect x="112" y="34" width="86" height="42" rx="3"/><g fill="#fffbe0"><circle cx="126" cy="46" r="7"/><circle cx="146" cy="46" r="7"/><circle cx="166" cy="46" r="7"/><circle cx="186" cy="46" r="7"/><circle cx="126" cy="64" r="7"/><circle cx="146" cy="64" r="7"/><circle cx="166" cy="64" r="7"/><circle cx="186" cy="64" r="7"/></g></g><use href="#tw" x="892"/>
+<path d="M0 350Q600 286 1200 350V430H0z" fill="#0e4536"/><path d="M0 348Q600 284 1200 348v7Q600 291 0 355z" fill="#ffd23f"/>
+<path d="M0 392Q600 338 1200 392V430H0z" fill="#c8693d"/><path d="M0 408Q600 358 1200 408V430H0z" fill="url(#g2)"/>
+<g class="ball"><path d="M1010 118Q870 190 700 330" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".35" fill="none"/><g transform="translate(1030 104) rotate(20)"><circle r="42" fill="#fff"/><path d="M-20-37a42 42 0 1 0 40 74A48 48 0 0 1-20-37z" fill="#d5dfe3"/><g fill="none" stroke="#d3222f" stroke-width="3.500"><path d="M-24-34Q-4 0-24 34M24-34Q4 0 24 34"/><path stroke-dasharray="3 6" stroke-width="11" d="M-24-34Q-4 0-24 34M24-34Q4 0 24 34"/></g></g></g>
+</svg>
+<div class="board"><h1>Long ball drill</h1><p>The 600 biggest home run seasons. Two minutes. Tap fast.</p></div>
+</div>
+
+<style>
+.card{background:#fff;padding:clamp(20px,3vw,34px) 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:30px 44px}
+.set{display:grid;gap:18px;align-content:start}
+fieldset{border:0;margin:0;padding:0}legend,label.l{font-weight:700;margin-bottom:6px;padding:0;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative;flex:1 1 auto}
+.seg input{position:absolute;opacity:0;inset:0;height:100%;min-height:0;cursor:pointer}
+.seg span{display:grid;place-content:center;text-align:center;min-height:44px;padding:7px 13px;border:2px solid #7d938c;border-radius:6px;font-weight:600;line-height:1.2}
+.seg small{font-weight:500;font-size:13px;color:var(--soft)}
+.seg input:checked+span{background:var(--wall);border-color:var(--wall);color:#fff}.seg input:checked+span small{color:#d6e8e1}
+.seg input:focus-visible+span{outline:3px solid #ffb400;outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.side{display:grid;gap:22px;align-content:start}
+.pool{display:flex;align-items:center;gap:12px}.pool .num{font-size:46px;color:var(--red)}
+.act{display:grid;gap:10px}
+.rowf{display:flex;gap:8px}.rowf input{flex:1}
+.rv{list-style:none;margin:6px 0 0;padding:0}.rv li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:7px 0;gap:12px}
+.note{font-size:14px;color:var(--soft)}
+footer{color:#cfe3dc;font-size:14px;padding:18px 0 26px}
+#f-diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#f-diff span{height:100%}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}#play{position:fixed;left:16px;right:16px;bottom:12px;z-index:5;box-shadow:0 0 0 6px #fff}footer{padding-bottom:96px}}
+</style>
+<section class="card"><div class="wrap cols">
+<div class="set">
+<fieldset><legend>Difficulty</legend><div class="seg" id="f-diff"></div></fieldset>
+<div class="two"><fieldset><legend>Game clock</legend><div class="seg" id="f-len"></div></fieldset>
+<fieldset><legend>League</legend><div class="seg" id="f-lg"></div></fieldset></div>
+<fieldset><legend>Era</legend><div class="seg" id="f-era"></div></fieldset>
+<div class="two"><div><label class="l" for="team">Team</label><select id="team"></select></div>
+<div><label class="l" for="pos">Position</label><select id="pos"></select></div></div>
+</div>
+<div class="side">
+<div class="pool"><span class="num" id="count">600</span><span><b>seasons in play</b><br><span class="note" id="poolnote"></span></span></div>
+<div><label class="l" for="nick">Your name on the scoreboard</label><input id="nick" maxlength="12" autocomplete="nickname" placeholder="Slugger"></div>
+<div class="act"><button class="go" id="play">Play ball</button><p class="note">Finish a drill to get a challenge link. Whoever opens it gets your exact questions and races your run.</p>
+<button id="golive">Play live now</button></div>
+<div><label class="l" for="code">Got a challenge code?</label><div class="rowf"><input id="code" autocomplete="off" spellcheck="false" placeholder="c-…"><button id="usecode">Open</button></div><p class="note" id="codeerr" role="alert"></p></div>
+<div id="rivals" hidden><h3>Your rivalries</h3><ul class="rv" id="rvlist"></ul></div>
+</div>
+</div></section>
+<footer><div class="wrap">Data: Stathead / Baseball Reference exports of the 600 highest single-season home run totals, <span id="yrs">1920 to 2026</span>. Leagues stand in for conferences. Position means where the player appeared most that season. Not affiliated with Baseball Reference or MLB.</div></footer>
+</main>
+
+<main id="dare" hidden>
+<style>.mid{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(var(--sky) 0 46%,var(--wall) 46%)}
+.sheet{background:#fff;width:min(100%,560px);padding:26px clamp(18px,4vw,32px);display:grid;gap:16px;border-top:10px solid var(--red)}
+.big{font-size:84px;color:var(--red)}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns>*{flex:1 1 180px}</style>
+<div class="mid"><div class="sheet"><h2 id="d-title"></h2><div class="num big" id="d-score"></div><p id="d-sub"></p><p class="soft" id="d-cfg"></p>
+<div><label class="l" for="nick2">Your name</label><input id="nick2" maxlength="12" placeholder="Slugger"></div>
+<div class="btns"><button class="go" id="d-go">Take the challenge</button><button id="d-no">Not now</button></div></div></div>
+</main>
+
+<main id="live" hidden>
+<div class="mid"><div class="sheet"><h2 id="l-title">Live match</h2><p id="l-msg"></p>
+<div id="l-lobby" class="act" hidden><button class="go" id="l-quick">Quick match</button>
+<button id="l-new">Host a private match</button>
+<div class="rowf"><input id="l-code" maxlength="4" aria-label="Match code" placeholder="4-letter code" autocomplete="off"><button id="l-join">Join</button></div>
+<h3>Open matches</h3><ul class="rv" id="l-open"></ul></div>
+<div id="l-room" class="act" hidden><p>Match code</p><div class="num big" id="l-c"></div><p class="soft" id="l-cfg"></p><h3>In the dugout</h3><ul class="rv" id="l-peers"></ul>
+<button class="go" id="l-start">Start for everyone</button></div>
+<button id="l-back">Back</button></div></div>
+</main>
+
+<main id="game" hidden>
+<style>
+#game{min-height:100vh;background:repeating-linear-gradient(90deg,#4f9148 0 90px,#58994f 90px 180px);padding-bottom:20px}
+.sb{background:var(--wall);color:#fff;border-bottom:7px solid #ffd23f}
+.sbg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding-block:12px}
+.sbg>div:last-child{text-align:right}.sbg b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{font-size:clamp(34px,8vw,54px)}
+.clk{background:var(--deep);border:4px solid #f4f8f6;padding:6px 14px;font-size:clamp(44px,11vw,76px);min-width:2.500em;text-align:center}
+.clk.hot{background:var(--red)}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;padding-top:18px;align-items:start}
+.q{background:#fff;padding:20px clamp(16px,3vw,28px) 24px}
+.shot{height:10px;background:#dbe5e1;margin-bottom:16px}.shot i{display:block;height:100%;background:var(--wall);transform-origin:left}.shot i.hot{background:var(--red)}
+.q h2{font-size:clamp(26px,4.500vw,38px);min-height:2.100em}
+.stat{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0 14px}.stat div{font-size:14px;color:var(--soft)}.stat .num{display:block;font-size:34px;color:var(--ink)}
+.ops{display:grid;gap:10px;margin-top:8px}
+.ops button{display:flex;align-items:center;gap:12px;text-align:left;font-size:19px;padding:12px 14px;min-height:56px}
+.ops kbd{font:900 20px/1 var(--disp);color:var(--soft);width:1em}
+.ops .yes,.ops .yes:disabled{background:#1b7a4b;border-color:#1b7a4b;color:#fff;opacity:1}.ops .no,.ops .no:disabled{background:var(--red);border-color:var(--red);color:#fff;opacity:1}.ops .yes kbd,.ops .no kbd{color:#fff}
+.fb{min-height:26px;margin-top:12px;font-weight:700}
+.dia{color:#fff;text-align:center;font-weight:700}.dia svg{width:100%;max-width:190px;display:block;margin:auto}
+#runner{transition:transform .35s}
+.cd{font-size:150px;color:var(--red);text-align:center;padding:30px 0}
+.top{display:flex;justify-content:flex-end;padding-top:12px}
+@media(max-width:640px){.fld{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:12px}.dia{display:flex;align-items:center;justify-content:center;gap:12px}.dia svg{width:84px;margin:0}.q h2{min-height:3.100em}.ops button{font-size:17px;min-height:50px;padding:9px 12px}}
+</style>
+<div class="sb"><div class="wrap sbg"><div><b id="g-me"></b><span class="num sc" id="g-s">0</span></div><div class="num clk" id="g-clk" role="timer">2:00</div><div><b id="g-rv"></b><span class="num sc" id="g-rs"></span></div></div></div>
+<div class="wrap fld"><div class="q"><div class="shot"><i id="g-shot"></i></div><div id="g-q"></div><div class="fb" id="g-fb" aria-live="polite"></div></div>
+<div class="dia"><svg viewBox="0 0 190 170" aria-hidden="true"><path d="M95 12 182 90 95 164 8 90z" fill="#c8693d"/><path d="M95 42 146 90 95 134 44 90z" fill="#4f9148"/><g fill="#fff"><path d="M95 14l11 11-11 11-11-11zM168 79l11 11-11 11-11-11zM22 79l11 11-11 11-11-11zM84 142h22v10l-11 9-11-9z"/></g><circle cx="95" cy="90" r="9" fill="#c8693d"/>
+<g id="runner"><ellipse cy="5" rx="14" ry="4" fill="#08302a" opacity=".35"/><path d="M-7-6 L-11 4M6-6 L10 4" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="-9" y="-24" width="18" height="20" rx="6" fill="#d3222f"/><path d="M-9-19-16-11M9-19 16-13" stroke="#d3222f" stroke-width="5" stroke-linecap="round"/><circle cy="-31" r="8" fill="#e9b98f"/><path d="M-9-32a9 9 0 0 1 18 0h7v3H-9z" fill="#08302a"/></g></svg><p id="g-mult"></p></div></div>
+<div class="wrap top"><button id="g-quit">End drill</button></div>
+</main>
+
+<main id="over" hidden>
+<style>
+#over{min-height:100vh;background:#fff;padding-bottom:36px}
+.oh{background:var(--wall);color:#fff;border-bottom:7px solid #ffd23f;padding:26px 0}.oh h2{font-size:clamp(34px,6vw,52px)}
+.bars{display:grid;gap:12px;margin-top:18px}.bar{display:grid;grid-template-columns:minmax(70px,130px) minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar i{display:block;height:28px;background:#7fb5a3;min-width:3px}.bar.me i{background:var(--red)}.bar .num{font-size:32px}
+.sts{display:flex;flex-wrap:wrap;gap:14px 38px;padding:22px 0}.sts .num{display:block;font-size:42px}
+.miss{list-style:none;padding:0;margin:8px 0 0;columns:2 320px;column-gap:36px}.miss li{break-inside:avoid;border-top:1px solid var(--line);padding:9px 0}.miss b{display:block}
+.share{background:#e6f1ec;padding:20px;display:grid;gap:12px;margin:4px 0 24px}
+</style>
+<div class="oh"><div class="wrap"><h2 id="o-t"></h2><p id="o-sub"></p><div class="bars" id="o-bars"></div></div></div>
+<div class="wrap"><div class="sts" id="o-st"></div>
+<div class="share"><h3 id="o-sh">Dare someone to beat it</h3><p>They get the same questions in the same order and race your run in real time. No account needed once the page is shared publicly.</p>
+<div class="btns"><button class="go" id="o-copy">Copy challenge</button><button id="o-pass">Hand the phone over</button></div>
+<div><label class="l" for="o-code">Or send this code</label><input id="o-code" readonly></div><p class="note" id="o-msg" role="status"></p></div>
+<div class="btns"><button id="o-again">Play again</button><button id="o-home">Change settings</button></div>
+<div id="o-mw" style="margin-top:28px"><h3>The ones that got away</h3><ul class="miss" id="o-miss"></ul></div></div>
+</main>
+
+<script>
+{
+/*LOGIC*/
+// Row: [name,HR,year,age,team,lg,RBI,BB,SO,SB,BA,OPS,H,posCode]
+const DATA=[["Barry Bonds",73,2001,36,"SFG","NL",137,177,93,13,".328","1.379",156,"7/DH"],
+["Mark McGwire",70,1998,34,"STL","NL",147,162,155,1,".299","1.222",152,"3/H"],
+["Sammy Sosa",66,1998,29,"CHC","NL",158,73,171,18,".308","1.024",198,"9/8"],
+["Mark McGwire",65,1999,35,"STL","NL",147,133,141,0,".278","1.120",145,"3/H"],
+["Sammy Sosa",64,2001,32,"CHC","NL",160,116,153,0,".328","1.174",189,"9"],
+["Sammy Sosa",63,1999,30,"CHC","NL",141,78,171,7,".288","1.002",180,"98"],
+["Aaron Judge",62,2022,30,"NYY","AL",131,111,175,16,".311","1.111",177,"89D/H"],
+["Roger Maris",61,1961,26,"NYY","AL",141,94,67,0,".269",".993",159,"98/H"],
+["Babe Ruth",60,1927,32,"NYY","AL",165,137,89,7,".356","1.258",192,"97"],
+["Cal Raleigh",60,2025,28,"SEA","AL",125,97,188,14,".247",".948",147,"2D/H"],
+["Babe Ruth",59,1921,26,"NYY","AL",168,145,81,17,".378","1.359",204,"78/13H"],
+["Giancarlo Stanton",59,2017,27,"MIA","NL",132,85,163,2,".281","1.007",168,"9/HD"],
+["Aaron Judge",58,2024,32,"NYY","AL",144,133,171,10,".322","1.159",180,"8D/97"],
+["Hank Greenberg",58,1938,27,"DET","AL",147,119,92,7,".315","1.122",175,"3"],
+["Jimmie Foxx",58,1932,24,"PHA","AL",169,116,96,3,".364","1.218",213,"35"],
+["Mark McGwire",58,1997,33,"OAK,STL","AL,NL",123,101,159,3,".274","1.039",148,"3/H"],
+["Ryan Howard",58,2006,26,"PHI","NL",149,108,181,0,".313","1.084",182,"3/H"],
+["Alex Rodriguez",57,2002,26,"TEX","AL",142,87,122,9,".300","1.015",187,"6/H"],
+["Luis Gonzalez",57,2001,33,"ARI","NL",142,100,83,1,".325","1.117",198,"7/H"],
+["Hack Wilson",56,1930,30,"CHC","NL",191,105,84,3,".356","1.177",208,"8"],
+["Ken Griffey Jr.",56,1997,27,"SEA","AL",147,76,121,15,".304","1.028",185,"8/D7"],
+["Ken Griffey Jr.",56,1998,28,"SEA","AL",146,76,121,20,".284",".977",180,"8/D379"],
+["Kyle Schwarber",56,2025,32,"PHI","NL",132,108,197,10,".240",".928",145,"D/7"],
+["Shohei Ohtani",55,2025,30,"LAD","NL",102,109,187,20,".282","1.014",172,"D1"],
+["Alex Rodriguez",54,2007,31,"NYY","AL",156,95,120,24,".314","1.067",183,"5/D"],
+["Babe Ruth",54,1920,25,"NYY","AL",135,150,80,14,".376","1.379",172,"978/31H"],
+["Babe Ruth",54,1928,33,"NYY","AL",146,137,87,4,".323","1.172",173,"97"],
+["David Ortiz",54,2006,30,"BOS","AL",137,119,117,1,".287","1.049",160,"D3/H"],
+["José Bautista",54,2010,29,"TOR","AL",124,100,116,9,".260",".995",148,"95/3D8"],
+["Matt Olson",54,2023,29,"ATL","NL",139,104,167,1,".283",".993",172,"3"],
+["Mickey Mantle",54,1961,29,"NYY","AL",128,126,112,12,".317","1.135",163,"8/H"],
+["Ralph Kiner",54,1949,26,"PIT","NL",127,117,61,6,".310","1.089",170,"7"],
+["Shohei Ohtani",54,2024,29,"LAD","NL",130,81,162,59,".310","1.036",197,"D"],
+["Aaron Judge",53,2025,33,"NYY","AL",114,124,160,12,".331","1.144",179,"9D/H"],
+["Chris Davis",53,2013,27,"BAL","AL",138,72,199,4,".286","1.004",167,"3/D"],
+["Pete Alonso",53,2019,24,"NYM","NL",120,72,183,1,".260",".941",155,"3/HD"],
+["Aaron Judge",52,2017,25,"NYY","AL",114,127,208,9,".284","1.049",154,"9D/H"],
+["Alex Rodriguez",52,2001,25,"TEX","AL",135,75,131,18,".318","1.021",201,"6/D"],
+["George Foster",52,1977,28,"CIN","NL",149,61,107,6,".320","1.013",197,"78"],
+["Jim Thome",52,2002,31,"CLE","AL",118,122,139,1,".304","1.122",146,"3D/H"],
+["Mark McGwire",52,1996,32,"OAK","AL",113,116,112,0,".312","1.198",132,"3D/H"],
+["Mickey Mantle",52,1956,24,"NYY","AL",130,112,99,10,".353","1.169",188,"8/H"],
+["Willie Mays",52,1965,34,"SFG","NL",112,76,71,9,".317","1.043",177,"8/H97"],
+["Andruw Jones",51,2005,28,"ATL","NL",128,64,112,5,".263",".922",154,"8/H"],
+["Cecil Fielder",51,1990,26,"DET","AL",132,90,182,0,".277",".969",159,"3D/H"],
+["Johnny Mize",51,1947,34,"NYG","NL",138,74,42,2,".302",".998",177,"3"],
+["Ralph Kiner",51,1947,24,"PIT","NL",127,98,81,1,".313","1.055",177,"7/H"],
+["Willie Mays",51,1955,24,"NYG","NL",127,79,60,24,".319","1.059",185,"8"],
+["Albert Belle",50,1995,28,"CLE","AL",126,73,80,5,".317","1.091",173,"7/D"],
+["Brady Anderson",50,1996,32,"BAL","AL",110,76,106,21,".297","1.034",172,"8/HD"],
+["Greg Vaughn",50,1998,32,"SDP","NL",119,79,121,11,".272",".960",156,"7/DH"],
+["Jimmie Foxx",50,1938,30,"BOS","AL",175,119,76,5,".349","1.166",197,"3"],
+["Prince Fielder",50,2007,23,"MIL","NL",119,90,121,2,".288","1.013",165,"3/DH"],
+["Sammy Sosa",50,2000,31,"CHC","NL",138,91,168,7,".320","1.040",193,"9/8"],
+["Albert Belle",49,1998,31,"CHW","AL",152,81,84,6,".328","1.055",200,"7/D"],
+["Albert Pujols",49,2006,26,"STL","NL",137,92,50,7,".331","1.102",177,"3/H"],
+["Andre Dawson",49,1987,32,"CHC","NL",137,32,103,11,".287",".896",178,"9/H"],
+["Babe Ruth",49,1930,35,"NYY","AL",153,136,61,10,".359","1.225",186,"97/1"],
+["Barry Bonds",49,2000,35,"SFG","NL",106,117,77,11,".306","1.127",147,"7/H"],
+["Eugenio Suárez",49,2019,27,"CIN","NL",103,70,189,3,".271",".930",156,"5/HD"],
+["Eugenio Suárez",49,2025,33,"ARI,SEA","AL,NL",118,46,196,4,".228",".824",134,"5/D3H"],
+["Frank Robinson",49,1966,30,"BAL","AL",122,87,90,8,".316","1.047",182,"97/3H"],
+["Harmon Killebrew",49,1964,28,"MIN","AL",111,93,135,0,".270",".924",156,"7/9H"],
+["Harmon Killebrew",49,1969,33,"MIN","AL",140,145,84,8,".276","1.011",153,"53"],
+["Jim Thome",49,2001,30,"CLE","AL",124,111,185,0,".291","1.040",153,"3/HD"],
+["Ken Griffey Jr.",49,1996,26,"SEA","AL",140,78,104,16,".303","1.020",165,"8/D"],
+["Larry Walker",49,1997,30,"COL","NL",130,78,90,33,".366","1.172",208,"9/38HD"],
+["Lou Gehrig",49,1934,31,"NYY","AL",166,109,31,9,".363","1.172",210,"3/6"],
+["Lou Gehrig",49,1936,33,"NYY","AL",152,130,46,3,".354","1.174",205,"3"],
+["Mark McGwire",49,1987,23,"OAK","AL",118,71,131,1,".289",".987",161,"3/59H"],
+["Sammy Sosa",49,2002,33,"CHC","NL",108,103,144,2,".288",".993",160,"9"],
+["Shawn Green",49,2001,28,"LAD","NL",125,72,107,20,".297",".970",184,"9/83H"],
+["Ted Kluszewski",49,1954,29,"CIN","NL",141,78,35,0,".326","1.049",187,"3"],
+["Todd Helton",49,2001,27,"COL","NL",146,98,104,7,".336","1.116",197,"3/H"],
+["Willie Mays",49,1962,31,"SFG","NL",141,78,85,18,".304",".999",189,"8/H"],
+["Adrian Beltré",48,2004,25,"LAD","NL",121,53,87,7,".334","1.017",200,"5/6H"],
+["Albert Belle",48,1996,29,"CLE","AL",148,99,87,11,".311","1.033",187,"7/D"],
+["Alex Rodriguez",48,2005,29,"NYY","AL",130,91,139,21,".321","1.031",194,"5/6D"],
+["Dave Kingman",48,1979,30,"CHC","NL",115,45,131,4,".288",".956",153,"7/H"],
+["Frank Howard",48,1969,32,"WSA","AL",111,102,96,1,".296",".976",175,"73/9H"],
+["Harmon Killebrew",48,1962,26,"MIN","AL",126,106,142,1,".243",".912",134,"7/3H"],
+["Jimmie Foxx",48,1933,25,"PHA","AL",163,96,93,2,".356","1.153",204,"3/6"],
+["Jorge Soler",48,2019,27,"KCR","AL",117,73,178,3,".265",".922",156,"D9/H"],
+["Ken Griffey Jr.",48,1999,29,"SEA","AL",134,91,108,24,".285",".960",173,"8/D"],
+["Khris Davis",48,2018,30,"OAK","AL",123,59,175,0,".247",".874",142,"D7/H"],
+["Mike Schmidt",48,1980,30,"PHI","NL",121,89,119,12,".286","1.004",157,"5/H"],
+["Ryan Howard",48,2008,28,"PHI","NL",146,81,199,1,".251",".881",153,"3/HD"],
+["Salvador Perez",48,2021,31,"KCR","AL",121,28,170,1,".273",".859",169,"2D/H"],
+["Vladimir Guerrero Jr.",48,2021,22,"TOR","AL",111,86,110,4,".311","1.002",188,"3D/5"],
+["Willie Stargell",48,1971,31,"PIT","NL",125,83,154,0,".295","1.026",151,"7/H"],
+["Albert Pujols",47,2009,29,"STL","NL",135,115,64,16,".327","1.101",186,"3/HD"],
+["Alex Rodriguez",47,2003,27,"TEX","AL",118,87,126,17,".298",".995",181,"6/HD"],
+["Andrés Galarraga",47,1996,35,"COL","NL",150,40,157,18,".304",".958",190,"3/5H"],
+["Babe Ruth",47,1926,31,"NYY","AL",153,144,76,11,".372","1.253",184,"79/H3"],
+["Chris Davis",47,2015,29,"BAL","AL",117,84,208,2,".262",".923",150,"39D"],
+["Cody Bellinger",47,2019,23,"LAD","NL",115,95,108,15,".305","1.035",170,"938/H"],
+["David Ortiz",47,2005,29,"BOS","AL",148,102,124,1,".300","1.001",180,"D3/H"],
+["Eddie Mathews",47,1953,21,"MLN","NL",135,99,83,1,".302","1.033",175,"5"],
+["Ernie Banks",47,1958,27,"CHC","NL",129,52,87,4,".313",".980",193,"6"],
+["George Bell",47,1987,27,"TOR","AL",134,39,75,5,".308",".957",188,"7/DH45"],
+["Henry Aaron",47,1971,37,"ATL","NL",118,71,58,1,".327","1.079",162,"39H"],
+["Jeff Bagwell",47,2000,32,"HOU","NL",132,107,116,9,".310","1.039",183,"3/D"],
+["Jim Thome",47,2003,32,"PHI","NL",131,111,182,0,".266",".958",154,"3/DH"],
+["Juan González",47,1996,26,"TEX","AL",144,45,82,2,".314","1.011",170,"9D"],
+["Kevin Mitchell",47,1989,27,"SFG","NL",125,87,115,3,".291","1.023",158,"7/H5"],
+["Kyle Schwarber",47,2023,30,"PHI","NL",104,126,215,0,".197",".817",115,"7D"],
+["Lou Gehrig",47,1927,24,"NYY","AL",173,109,84,10,".373","1.240",218,"3"],
+["Mark Trumbo",47,2016,30,"BAL","AL",108,51,170,2,".256",".850",157,"9D/37"],
+["Rafael Palmeiro",47,1999,34,"TEX","AL",148,97,69,2,".324","1.050",183,"D3/H"],
+["Rafael Palmeiro",47,2001,36,"TEX","AL",123,101,90,1,".273",".944",164,"3D/H"],
+["Ralph Kiner",47,1950,27,"PIT","NL",118,122,79,2,".272",".998",149,"7"],
+["Reggie Jackson",47,1969,23,"OAK","AL",118,114,142,13,".275","1.018",151,"98/H"],
+["Ryan Howard",47,2007,27,"PHI","NL",136,107,199,1,".268",".976",142,"3/HD"],
+["Ted Kluszewski",47,1955,30,"CIN","NL",113,66,40,1,".314",".967",192,"3"],
+["Troy Glaus",47,2000,23,"ANA","AL",102,112,163,14,".284","1.008",160,"5/6DH"],
+["Willie Mays",47,1964,33,"SFG","NL",111,82,72,19,".296",".990",171,"8/H356"],
+["Adam Dunn",46,2004,24,"CIN","NL",102,108,195,6,".266",".956",151,"73/HD"],
+["Albert Pujols",46,2004,24,"STL","NL",123,84,52,5,".331","1.072",196,"3/DH"],
+["Alfonso Soriano",46,2006,30,"WSN","NL",95,67,160,41,".277",".911",179,"7/H"],
+["Babe Ruth",46,1924,29,"NYY","AL",124,142,81,9,".378","1.252",200,"97/8H"],
+["Babe Ruth",46,1929,34,"NYY","AL",154,72,60,5,".345","1.128",172,"97/H"],
+["Babe Ruth",46,1931,36,"NYY","AL",162,128,51,5,".373","1.195",199,"97/H3"],
+["Barry Bonds",46,1993,28,"SFG","NL",123,126,79,29,".336","1.136",181,"7/H"],
+["Barry Bonds",46,2002,37,"SFG","NL",110,198,47,9,".370","1.381",149,"7/DH"],
+["Carlos Peña",46,2007,29,"TBD","AL",121,103,142,1,".282","1.037",138,"3/DH"],
+["Derrek Lee",46,2005,29,"CHC","NL",107,85,109,15,".335","1.080",199,"3"],
+["Eddie Mathews",46,1959,27,"MLN","NL",114,80,71,2,".306",".983",182,"5"],
+["Harmon Killebrew",46,1961,25,"MIN","AL",122,107,109,1,".288","1.012",156,"35/7"],
+["Jim Gentile",46,1961,27,"BAL","AL",141,96,106,1,".302","1.069",147,"3H"],
+["Jim Rice",46,1978,25,"BOS","AL",139,58,126,7,".315",".970",213,"7D9/8"],
+["Joe DiMaggio",46,1937,22,"NYY","AL",167,64,37,3,".346","1.085",215,"8/H"],
+["José Canseco",46,1998,33,"TOR","AL",107,65,159,29,".237",".836",138,"D79"],
+["Juan González",46,1993,23,"TEX","AL",118,37,99,4,".310","1.000",166,"7D/H"],
+["Kyle Schwarber",46,2022,29,"PHI","NL",94,86,200,10,".218",".827",126,"7D/H"],
+["Lou Gehrig",46,1931,28,"NYY","AL",185,117,56,17,".341","1.108",211,"3/9"],
+["Orlando Cepeda",46,1961,23,"SFG","NL",142,39,91,12,".311",".970",182,"379/H"],
+["Pete Alonso",46,2023,28,"NYM","NL",118,65,151,4,".217",".821",123,"3/D"],
+["Prince Fielder",46,2009,25,"MIL","NL",141,110,138,2,".299","1.014",177,"3"],
+["Shohei Ohtani",46,2021,26,"LAA","AL",100,96,189,26,".257",".965",138,"D1/H97"],
+["Vinny Castilla",46,1998,30,"COL","NL",144,40,89,5,".319",".951",206,"5/6"],
+["Barry Bonds",45,2003,38,"SFG","NL",90,148,58,7,".341","1.278",133,"7/DH"],
+["Barry Bonds",45,2004,39,"SFG","NL",101,232,41,6,".362","1.422",135,"7/HD"],
+["Chipper Jones",45,1999,27,"ATL","NL",110,126,94,25,".319","1.074",181,"5/6"],
+["Ernie Banks",45,1959,28,"CHC","NL",143,64,72,2,".304",".970",179,"6/H"],
+["Gorman Thomas",45,1979,28,"MIL","AL",123,98,175,1,".244",".895",136,"8/D"],
+["Greg Vaughn",45,1999,33,"CIN","NL",118,85,137,15,".245",".881",135,"7/DH"],
+["Harmon Killebrew",45,1963,27,"MIN","AL",96,72,105,0,".258",".904",133,"7/H"],
+["Henry Aaron",45,1962,28,"MLN","NL",128,66,73,15,".323","1.008",191,"89/H3"],
+["J.D. Martinez",45,2017,29,"ARI,DET","AL,NL",104,53,128,4,".303","1.066",131,"9/DH"],
+["Johnny Bench",45,1970,22,"CIN","NL",148,54,102,5,".293",".932",177,"273/9H85"],
+["Juan González",45,1998,28,"TEX","AL",157,46,126,2,".318",".997",193,"9D/H"],
+["Junior Caminero",45,2025,21,"TBR","AL",110,41,125,7,".264",".846",159,"5/DH3"],
+["Ken Griffey Jr.",45,1993,23,"SEA","AL",109,96,91,17,".309","1.025",180,"8D/3"],
+["Kyle Schwarber",45,2026,33,"PHI","NL",97,105,220,3,".232",".857",135,"D/37H"],
+["Lance Berkman",45,2006,30,"HOU","NL",136,98,106,3,".315","1.041",169,"39/7HD"],
+["Manny Ramírez",45,1998,26,"CLE","AL",145,76,121,5,".294",".976",168,"9/D"],
+["Manny Ramírez",45,2005,33,"BOS","AL",144,80,119,1,".292",".982",162,"7/HD"],
+["Marcus Semien",45,2021,30,"TOR","AL",102,66,146,15,".265",".873",173,"46/D"],
+["Mike Schmidt",45,1979,29,"PHI","NL",114,120,115,9,".253",".950",137,"5/H6"],
+["Mike Trout",45,2019,27,"LAA","AL",104,110,120,11,".291","1.083",137,"8D/H"],
+["Pete Crow-Armstrong",45,2026,24,"CHC","NL",107,83,187,41,".280",".943",175,"8/DH"],
+["Richie Sexson",45,2001,26,"MIL","NL",125,60,178,2,".271",".889",162,"3"],
+["Richie Sexson",45,2003,28,"MIL","NL",124,98,151,2,".272",".927",165,"3"],
+["Rocky Colavito",45,1961,27,"DET","AL",140,113,75,1,".290",".982",169,"79/H"],
+["Ryan Howard",45,2009,29,"PHI","NL",141,75,186,8,".279",".931",172,"3/DH"],
+["Willie McCovey",45,1969,31,"SFG","NL",126,121,66,0,".320","1.108",157,"3/H"],
+["Andrés Galarraga",44,1998,37,"ATL","NL",121,63,146,7,".305",".991",169,"3/DH"],
+["Anthony Santander",44,2024,29,"BAL","AL",102,58,129,2,".235",".814",140,"9D/3H"],
+["Carl Yastrzemski",44,1967,27,"BOS","AL",121,91,69,10,".326","1.040",189,"7/8H"],
+["Carlos Delgado",44,1999,27,"TOR","AL",134,86,141,1,".272",".948",156,"3/D"],
+["Cecil Fielder",44,1991,27,"DET","AL",133,78,151,0,".261",".860",163,"3D"],
+["Christian Yelich",44,2019,27,"MIL","NL",97,80,118,30,".329","1.100",161,"9/7HD8"],
+["Dale Murphy",44,1987,31,"ATL","NL",105,115,136,16,".295",".997",167,"9"],
+["Ernie Banks",44,1955,24,"CHC","NL",117,45,72,9,".295",".941",176,"6"],
+["Frank Howard",44,1968,31,"WSA","AL",106,54,141,0,".274",".890",164,"73/H"],
+["Frank Howard",44,1970,33,"WSA","AL",126,132,125,1,".283",".962",160,"73/9"],
+["Hank Greenberg",44,1946,35,"DET","AL",127,80,88,5,".277",".977",145,"3/H"],
+["Harmon Killebrew",44,1967,31,"MIN","AL",113,131,111,1,".269",".965",147,"3/5"],
+["Henry Aaron",44,1957,23,"MLN","NL",132,57,58,1,".322",".978",198,"98/H"],
+["Henry Aaron",44,1963,29,"MLN","NL",130,78,94,31,".319",".977",201,"9"],
+["Henry Aaron",44,1966,32,"ATL","NL",127,76,96,21,".279",".895",168,"9/84H"],
+["Henry Aaron",44,1969,35,"ATL","NL",97,87,47,9,".300","1.003",164,"9/3H"],
+["Jay Buhner",44,1996,31,"SEA","AL",138,84,159,0,".271",".926",153,"9/D"],
+["Jermaine Dye",44,2006,32,"CHW","AL",120,59,118,7,".315","1.006",170,"9/H"],
+["Jimmie Foxx",44,1934,26,"PHA","AL",130,111,75,11,".334","1.102",180,"3/5H"],
+["José Canseco",44,1991,26,"OAK","AL",122,78,152,26,".266",".915",152,"9D/H"],
+["Manny Ramírez",44,1999,27,"CLE","AL",165,96,131,2,".333","1.105",174,"9/DH"],
+["Mark Reynolds",44,2009,25,"ARI","NL",102,76,223,24,".260",".892",150,"53/H"],
+["Miguel Cabrera",44,2012,29,"DET","AL",139,66,98,4,".330",".999",205,"5/D3"],
+["Miguel Cabrera",44,2013,30,"DET","AL",137,90,94,3,".348","1.078",193,"5/DH"],
+["Mo Vaughn",44,1996,28,"BOS","AL",143,95,154,2,".326","1.003",207,"3D"],
+["Nelson Cruz",44,2015,34,"SEA","AL",93,59,164,3,".302",".936",178,"9D"],
+["Richard Hidalgo",44,2000,25,"HOU","NL",122,56,110,13,".314","1.028",175,"897/H"],
+["Shohei Ohtani",44,2023,28,"LAA","AL",95,91,143,20,".304","1.066",151,"D1"],
+["Tino Martinez",44,1997,29,"NYY","AL",141,75,75,3,".296",".948",176,"3/DH"],
+["Vladimir Guerrero",44,2000,25,"MON","NL",123,58,74,9,".345","1.074",197,"9/DH"],
+["Willie McCovey",44,1963,25,"SFG","NL",102,50,119,1,".280",".915",158,"73/H9"],
+["Willie Stargell",44,1973,33,"PIT","NL",119,80,129,0,".299","1.038",156,"7/H"],
+["Al Rosen",43,1953,29,"CLE","AL",145,85,48,8,".336","1.034",201,"5/36H"],
+["Albert Pujols",43,2003,23,"STL","NL",124,79,65,5,".359","1.106",212,"73/HD"],
+["Chuck Klein",43,1929,24,"PHI","NL",145,54,61,5,".356","1.065",219,"98"],
+["Curtis Granderson",43,2012,31,"NYY","AL",106,75,195,10,".232",".811",138,"8/HD"],
+["Davey Johnson",43,1973,30,"ATL","NL",99,81,93,5,".270",".916",151,"4/H"],
+["Duke Snider",43,1956,29,"BRO","NL",101,99,101,3,".292",".997",158,"8/H"],
+["Ernie Banks",43,1957,26,"CHC","NL",102,70,85,8,".285",".939",169,"65"],
+["Frank Thomas",43,2000,32,"CHW","AL",143,112,94,1,".328","1.061",191,"D3/H"],
+["Gary Sheffield",43,2000,31,"LAD","NL",109,101,71,4,".325","1.081",163,"7/D"],
+["J.D. Martinez",43,2018,30,"BOS","AL",130,69,146,6,".330","1.031",188,"D79"],
+["Jason Giambi",43,2000,29,"OAK","AL",137,137,96,2,".333","1.123",170,"3D/H"],
+["Javy López",43,2003,32,"ATL","NL",109,33,90,0,".328","1.065",150,"2H/D"],
+["Jeff Bagwell",43,1997,29,"HOU","NL",135,127,122,31,".286","1.017",162,"3/HD"],
+["Johnny Mize",43,1940,27,"STL","NL",137,82,49,7,".314","1.039",182,"3/H"],
+["Josh Hamilton",43,2012,31,"TEX","AL",128,60,162,7,".285",".930",160,"87D/9H"],
+["José Bautista",43,2011,30,"TOR","AL",103,132,111,9,".302","1.056",155,"95/D"],
+["Juan González",43,1992,22,"TEX","AL",109,35,143,0,".260",".833",152,"87/HD9"],
+["Juan Soto",43,2025,26,"NYM","NL",105,127,137,38,".263",".921",152,"9/D"],
+["Khris Davis",43,2017,29,"OAK","AL",110,73,195,4,".247",".864",140,"7D/H"],
+["Manny Ramírez",43,2004,32,"BOS","AL",130,82,124,2,".308","1.009",175,"7D/H"],
+["Mark Teixeira",43,2005,25,"TEX","AL",144,72,124,4,".301",".954",194,"3/D"],
+["Matt Williams",43,1994,28,"SFG","NL",96,33,87,1,".267",".926",119,"5/H"],
+["Nelson Cruz",43,2016,35,"SEA","AL",105,62,159,2,".287",".915",169,"D9"],
+["Pete Alonso",43,2026,31,"BAL","AL",113,81,169,5,".267",".884",161,"3D"],
+["Rafael Palmeiro",43,1998,33,"BAL","AL",121,79,91,11,".296",".945",183,"3/DH"],
+["Rafael Palmeiro",43,2002,37,"TEX","AL",105,104,94,2,".273",".962",149,"3D/H"],
+["Ted Williams",43,1949,30,"BOS","AL",159,162,48,1,".343","1.141",194,"7"],
+["Tony Armas",43,1984,30,"BOS","AL",123,32,156,1,".268",".831",171,"8D/9"],
+["Albert Pujols",42,2010,30,"STL","NL",118,103,76,14,".312","1.011",183,"3/H"],
+["Alex Rodriguez",42,1998,22,"SEA","AL",124,45,121,46,".310",".919",213,"6/D"],
+["Alex Rodriguez",42,1999,23,"SEA","AL",111,56,109,21,".285",".943",143,"6"],
+["Barry Bonds",42,1996,31,"SFG","NL",129,151,76,40,".308","1.076",159,"7/H8"],
+["Billy Williams",42,1970,32,"CHC","NL",129,72,65,7,".322",".977",205,"79/H"],
+["Brian Dozier",42,2016,29,"MIN","AL",99,61,138,18,".268",".886",165,"4/DH"],
+["Bryce Harper",42,2015,22,"WSN","NL",99,124,131,6,".330","1.109",172,"98/D"],
+["Carlos Delgado",42,2003,31,"TOR","AL",145,109,137,0,".302","1.019",172,"3D"],
+["Dick Stuart",42,1963,30,"BOS","AL",118,44,144,0,".261",".833",160,"3/H"],
+["Duke Snider",42,1953,26,"BRO","NL",126,82,90,16,".336","1.046",198,"8/H"],
+["Duke Snider",42,1955,28,"BRO","NL",136,104,87,9,".309","1.046",166,"8/H"],
+["Edwin Encarnación",42,2012,29,"TOR","AL",110,84,94,13,".280",".941",152,"D3/75"],
+["Edwin Encarnación",42,2016,33,"TOR","AL",127,87,138,2,".263",".886",158,"D3"],
+["Fernando Tatis Jr.",42,2021,22,"SDP","NL",97,62,153,25,".282",".975",135,"69/8HD"],
+["Frank Thomas",42,2003,35,"CHW","AL",105,100,115,0,".267",".952",146,"D3/H"],
+["Gary Sheffield",42,1996,27,"FLA","NL",120,142,66,16,".314","1.090",163,"9/H"],
+["Gil Hodges",42,1954,30,"BRO","NL",130,74,84,3,".304",".952",176,"3"],
+["Gus Zernial",42,1953,30,"PHA","AL",108,57,79,4,".284",".914",158,"7/H"],
+["Hal Trosky",42,1936,23,"CLE","AL",162,36,58,6,".343","1.026",216,"3/4"],
+["Harmon Killebrew",42,1959,23,"WSH","AL",105,90,116,3,".242",".870",132,"5/7"],
+["Jeff Bagwell",42,1999,31,"HOU","NL",126,149,127,30,".304","1.045",171,"3/DH"],
+["Jim Edmonds",42,2000,30,"STL","NL",108,103,167,10,".295",".994",155,"8/3H"],
+["Jim Edmonds",42,2004,34,"STL","NL",111,101,150,8,".301","1.061",150,"8/H3D"],
+["Jim Thome",42,2004,33,"PHI","NL",105,104,144,0,".274",".977",139,"3/DH"],
+["Jim Thome",42,2006,35,"CHW","AL",109,107,147,0,".288","1.014",141,"D/H3"],
+["José Canseco",42,1988,23,"OAK","AL",124,78,128,40,".307",".959",187,"9D/H"],
+["Juan González",42,1997,27,"TEX","AL",131,33,107,0,".296",".924",158,"D9"],
+["Junior Caminero",42,2026,22,"TBR","AL",101,79,129,3,".276",".885",170,"5/3"],
+["Khris Davis",42,2016,28,"OAK","AL",102,42,166,1,".247",".831",137,"7D/H"],
+["Lance Berkman",42,2002,26,"HOU","NL",128,107,118,8,".292",".982",169,"879/H"],
+["Mark McGwire",42,1992,28,"OAK","AL",104,90,105,0,".268",".970",125,"3/H"],
+["Mel Ott",42,1929,20,"NYG","NL",151,113,38,6,".328","1.084",179,"9/48H"],
+["Mickey Mantle",42,1958,26,"NYY","AL",97,129,120,18,".304","1.035",158,"8"],
+["Nolan Arenado",42,2015,24,"COL","NL",130,34,110,2,".287",".898",177,"5/H"],
+["Ralph Kiner",42,1951,28,"PIT","NL",109,137,57,2,".309","1.079",164,"73"],
+["Rocky Colavito",42,1959,25,"CLE","AL",111,71,86,3,".257",".849",151,"9"],
+["Rogers Hornsby",42,1922,26,"STL","NL",152,65,50,17,".401","1.181",250,"4"],
+["Roy Sievers",42,1957,30,"WSH","AL",114,76,55,1,".301",".967",172,"73/H"],
+["Shawn Green",42,1999,26,"TOR","AL",123,66,117,20,".309",".972",190,"9/H"],
+["Shawn Green",42,2002,29,"LAD","NL",114,93,112,8,".285",".944",166,"9/DH"],
+["Todd Helton",42,2000,26,"COL","NL",147,103,61,5,".372","1.162",216,"3/H"],
+["Travis Hafner",42,2006,29,"CLE","AL",117,100,111,0,".308","1.097",140,"D/3H"],
+["Vladimir Guerrero",42,1999,24,"MON","NL",131,55,62,14,".316",".978",193,"9/H"],
+["Yordan Alvarez",42,2026,29,"HOU","AL",106,109,120,1,".316","1.033",179,"D7"],
+["Adam Dunn",41,2012,32,"CHW","AL",96,105,222,2,".204",".800",110,"D3/7H"],
+["Albert Pujols",41,2005,25,"STL","NL",117,97,65,16,".330","1.039",195,"3/H"],
+["Alex Bregman",41,2019,25,"HOU","AL",112,119,83,5,".296","1.015",164,"56/D"],
+["Alex Rodriguez",41,2000,24,"SEA","AL",132,100,121,15,".316","1.026",175,"6"],
+["Andruw Jones",41,2006,29,"ATL","NL",129,82,127,4,".262",".894",148,"8/DH"],
+["Andrés Galarraga",41,1997,36,"COL","NL",140,54,141,15,".318",".974",191,"3/H"],
+["Babe Ruth",41,1923,28,"NYY","AL",130,170,93,17,".393","1.309",205,"97/83"],
+["Babe Ruth",41,1932,37,"NYY","AL",137,130,62,2,".341","1.150",156,"97/H3"],
+["Ben Oglivie",41,1980,31,"MIL","AL",118,54,71,11,".304",".925",180,"7/D98"],
+["Ben Rice",41,2026,27,"NYY","AL",97,85,162,3,".264",".897",151,"D3/H"],
+["Carlos Beltrán",41,2006,29,"NYM","NL",116,95,99,18,".275",".982",140,"8/HD"],
+["Carlos Delgado",41,2000,28,"TOR","AL",137,123,104,0,".344","1.134",196,"3"],
+["Chris Carter",41,2016,29,"MIL","NL",94,76,206,3,".222",".821",122,"3/HD"],
+["Curtis Granderson",41,2011,30,"NYY","AL",119,85,169,25,".262",".916",153,"8/HD"],
+["Cy Williams",41,1923,35,"PHI","NL",114,59,57,11,".293",".947",157,"8/H"],
+["Darrell Evans",41,1973,26,"ATL","NL",104,124,104,6,".281",".959",167,"53/H"],
+["David Justice",41,2000,34,"CLE,NYY","AL",118,77,91,2,".286",".961",150,"79D/H8"],
+["David Ortiz",41,2004,28,"BOS","AL",139,75,133,0,".301",".983",175,"D3/H"],
+["Eddie Mathews",41,1955,23,"MLN","NL",101,109,98,3,".289","1.014",144,"5/H"],
+["Ernie Banks",41,1960,29,"CHC","NL",117,71,69,1,".271",".904",162,"6"],
+["Frank Thomas",41,1993,25,"CHW","AL",128,112,54,4,".317","1.033",174,"3/D"],
+["Greg Vaughn",41,1996,30,"MIL,SDP","AL,NL",117,82,130,9,".260",".903",134,"7/H8D"],
+["Hank Greenberg",41,1940,29,"DET","AL",150,93,75,6,".340","1.103",195,"7"],
+["Hank Sauer",41,1954,37,"CHC","NL",103,70,68,2,".288",".938",150,"97/H"],
+["Harmon Killebrew",41,1970,34,"MIN","AL",113,128,84,0,".271",".957",143,"53/H"],
+["Hunter Goodman",41,2026,26,"COL","NL",88,46,175,5,".245",".839",127,"2D/H"],
+["Jason Giambi",41,2002,31,"NYY","AL",122,109,112,2,".314","1.034",176,"3D"],
+["Jason Giambi",41,2003,32,"NYY","AL",107,129,140,2,".250",".939",134,"3D/H"],
+["Jeff Burroughs",41,1977,26,"ATL","NL",114,86,126,4,".271",".882",157,"9/H"],
+["Jimmie Foxx",41,1936,28,"BOS","AL",143,105,119,13,".338","1.071",198,"37/95"],
+["Joey Gallo",41,2017,23,"TEX","AL",80,75,196,7,".209",".869",94,"537/HD"],
+["Josh Donaldson",41,2015,29,"TOR","AL",123,73,133,6,".297",".939",184,"5/DH"],
+["Juan Soto",41,2024,25,"NYY","AL",109,129,119,7,".288",".989",166,"9/7DH"],
+["Lou Gehrig",41,1930,27,"NYY","AL",173,101,63,12,".379","1.194",220,"3/7"],
+["Manny Ramírez",41,2001,29,"BOS","AL",125,81,147,0,".306","1.014",162,"D7"],
+["Matt Olson",41,2026,32,"ATL","NL",93,64,171,4,".251",".823",157,"3/9"],
+["Mike Trout",41,2015,23,"LAA","AL",90,92,158,11,".299",".991",172,"8/D"],
+["Nelson Cruz",41,2019,38,"MIN","AL",108,56,131,0,".311","1.031",141,"D/H"],
+["Nolan Arenado",41,2016,25,"COL","NL",133,68,103,2,".294",".932",182,"5"],
+["Nolan Arenado",41,2019,28,"COL","NL",118,62,93,3,".315",".962",185,"5/H"],
+["Norm Cash",41,1961,27,"DET","AL",132,124,85,11,".361","1.148",193,"3/H"],
+["Paul Konerko",41,2004,28,"CHW","AL",117,69,107,1,".277",".894",156,"3D/H"],
+["Phil Nevin",41,2001,30,"SDP","NL",126,71,147,4,".306",".976",167,"5/HD"],
+["Reggie Jackson",41,1980,34,"NYY","AL",111,83,122,1,".300",".995",154,"9D/H"],
+["Rocky Colavito",41,1958,24,"CLE","AL",113,84,89,0,".303","1.024",148,"93/H17"],
+["Ronald Acuña Jr.",41,2019,21,"ATL","NL",101,76,188,37,".280",".883",175,"879/H"],
+["Ronald Acuña Jr.",41,2023,25,"ATL","NL",106,80,84,73,".337","1.012",217,"9/D"],
+["Roy Campanella",41,1953,31,"BRO","NL",142,67,58,4,".312","1.006",162,"2H"],
+["Ryan Braun",41,2012,28,"MIL","NL",112,63,128,30,".319",".987",191,"7/DH"],
+["Todd Hundley",41,1996,27,"NYM","NL",112,79,146,1,".259",".906",140,"2H"],
+["Tony Batista",41,2000,26,"TOR","AL",114,35,121,5,".263",".827",163,"5"],
+["Troy Glaus",41,2001,24,"ANA","AL",108,107,158,10,".250",".898",147,"5/6DH"],
+["Willie Mays",41,1954,23,"NYG","NL",110,66,57,8,".345","1.078",195,"8"],
+["Adam Dunn",40,2005,25,"CIN","NL",101,114,168,4,".247",".927",134,"73/H"],
+["Adam Dunn",40,2006,26,"CIN","NL",92,112,194,7,".234",".855",131,"7/3DH"],
+["Adam Dunn",40,2007,27,"CIN","NL",106,101,165,9,".264",".940",138,"7/HD"],
+["Adam Dunn",40,2008,28,"ARI,CIN","NL",100,122,164,2,".236",".898",122,"793/DH"],
+["Adrián González",40,2009,27,"SDP","NL",99,119,109,1,".277",".958",153,"3/HD"],
+["Albert Pujols",40,2015,35,"LAA","AL",95,50,72,5,".244",".787",147,"3D/5"],
+["Barry Bonds",40,1997,32,"SFG","NL",101,145,87,37,".291","1.031",155,"7"],
+["Carl Yastrzemski",40,1969,29,"BOS","AL",111,101,91,15,".255",".870",154,"73/8"],
+["Carl Yastrzemski",40,1970,30,"BOS","AL",102,128,66,23,".329","1.044",186,"37/8H"],
+["Carlos González",40,2015,29,"COL","NL",97,46,133,2,".271",".864",150,"9/H"],
+["Chuck Klein",40,1930,25,"PHI","NL",170,54,50,4,".386","1.123",250,"9"],
+["Dante Bichette",40,1995,31,"COL","NL",128,22,96,13,".340",".984",197,"79/H"],
+["Darrell Evans",40,1985,38,"DET","AL",94,85,85,0,".248",".875",125,"3DH/5"],
+["David Justice",40,1993,27,"ATL","NL",120,78,90,3,".270",".871",158,"9"],
+["Dick Allen",40,1966,24,"PHI","NL",110,68,136,10,".317","1.027",166,"57/H"],
+["Duke Snider",40,1954,27,"BRO","NL",130,84,96,6,".341","1.071",199,"8/H"],
+["Duke Snider",40,1957,30,"BRO","NL",92,77,104,3,".274",".955",139,"8/H"],
+["Eddie Mathews",40,1954,22,"MLN","NL",103,113,61,10,".290","1.026",138,"57/H"],
+["Ellis Burks",40,1996,31,"COL","NL",128,61,114,32,".344","1.047",211,"78/H"],
+["Frank Thomas",40,1995,27,"CHW","AL",111,136,74,3,".308","1.061",152,"3D/H"],
+["Frank Thomas",40,1996,28,"CHW","AL",134,109,70,1,".349","1.085",184,"3/H"],
+["George Foster",40,1978,29,"CIN","NL",120,70,138,4,".281",".906",170,"78/H"],
+["Gil Hodges",40,1951,27,"BRO","NL",103,93,99,9,".268",".901",156,"3"],
+["Hank Greenberg",40,1937,26,"DET","AL",184,102,101,8,".337","1.105",200,"3"],
+["Henry Aaron",40,1960,26,"MLN","NL",126,60,63,16,".292",".919",172,"9/84"],
+["Henry Aaron",40,1973,39,"ATL","NL",96,68,51,1,".301","1.045",118,"79H"],
+["Jay Buhner",40,1995,30,"SEA","AL",121,60,120,0,".262",".909",123,"9/DH"],
+["Jay Buhner",40,1997,32,"SEA","AL",109,119,175,0,".243",".889",131,"9/HD"],
+["Jesse Barfield",40,1986,26,"TOR","AL",108,69,146,8,".289",".927",170,"98/H"],
+["Jim Thome",40,1997,26,"CLE","AL",102,120,146,1,".286","1.001",142,"3/H"],
+["Joey Gallo",40,2018,24,"TEX","AL",92,74,207,3,".206",".810",103,"7398H/D"],
+["Johnny Bench",40,1972,24,"CIN","NL",125,100,84,6,".270",".920",145,"29/35"],
+["Johnny Mize",40,1948,35,"NYG","NL",125,94,37,4,".289",".959",162,"3"],
+["José Bautista",40,2015,34,"TOR","AL",114,110,106,8,".250",".913",136,"9D/H"],
+["Ken Caminiti",40,1996,33,"SDP","NL",130,78,99,11,".326","1.028",178,"5/H"],
+["Ken Griffey Jr.",40,1994,24,"SEA","AL",90,56,73,11,".323","1.076",140,"8/D9"],
+["Ken Griffey Jr.",40,2000,30,"CIN","NL",118,94,117,6,".271",".942",141,"8/H"],
+["Marcell Ozuna",40,2023,32,"ATL","NL",100,57,134,0,".274",".905",145,"D/7H"],
+["Mickey Mantle",40,1960,28,"NYY","AL",94,111,125,14,".275",".957",145,"8/H"],
+["Mike Piazza",40,1997,28,"LAD","NL",124,69,77,5,".362","1.070",201,"2/DH"],
+["Mike Piazza",40,1999,30,"NYM","NL",124,51,70,2,".303",".936",162,"2/HD"],
+["Mike Schmidt",40,1983,33,"PHI","NL",109,128,148,7,".255",".923",136,"5/6H"],
+["Mike Trout",40,2022,30,"LAA","AL",80,54,139,1,".283",".999",124,"8/DH"],
+["Mo Vaughn",40,1998,30,"BOS","AL",115,61,144,0,".337",".993",205,"3D"],
+["Nelson Cruz",40,2014,33,"BAL","AL",108,55,140,4,".271",".859",166,"D79"],
+["Paul Konerko",40,2005,29,"CHW","AL",100,81,109,0,".283",".909",163,"3D/H"],
+["Pete Alonso",40,2022,27,"NYM","NL",131,67,128,5,".271",".869",162,"3D"],
+["Ralph Kiner",40,1948,25,"PIT","NL",123,112,61,1,".265",".924",147,"7/H"],
+["Rico Petrocelli",40,1969,26,"BOS","AL",97,98,68,3,".297",".992",159,"6/5"],
+["Ryne Sandberg",40,1990,30,"CHC","NL",100,50,84,25,".306",".913",188,"4/H"],
+["Sammy Sosa",40,1996,27,"CHC","NL",100,34,134,18,".273",".888",136,"9"],
+["Sammy Sosa",40,2003,34,"CHC","NL",103,62,143,0,".279",".911",144,"9"],
+["Ted Kluszewski",40,1953,28,"CIN","NL",108,55,34,2,".316",".950",180,"3/H"],
+["Todd Frazier",40,2016,30,"CHW","AL",98,64,163,15,".225",".767",133,"5/3D"],
+["Tony Pérez",40,1970,28,"CIN","NL",129,83,134,8,".317",".990",186,"5/3H"],
+["Vinny Castilla",40,1996,28,"COL","NL",113,35,88,7,".304",".892",191,"5/H"],
+["Vinny Castilla",40,1997,29,"COL","NL",113,44,108,2,".304",".904",186,"5/H"],
+["Wally Post",40,1955,25,"CIN","NL",109,60,102,7,".309",".946",186,"9"],
+["Willie Mays",40,1961,30,"SFG","NL",123,81,77,18,".308",".977",176,"8/H"],
+["Aaron Judge",39,2021,29,"NYY","AL",98,75,158,6,".287",".916",158,"98D/H"],
+["Adolis García",39,2023,30,"TEX","AL",107,65,175,9,".245",".836",136,"9/8DH"],
+["Alfonso Soriano",39,2002,26,"NYY","AL",102,23,157,41,".300",".880",209,"4/HD"],
+["Bobby Bonds",39,1973,27,"SFG","NL",96,87,148,43,".283",".900",182,"9/H8"],
+["Boog Powell",39,1964,22,"BAL","AL",99,76,91,0,".290","1.005",123,"7H/3"],
+["Brandon Lowe",39,2021,26,"TBR","AL",99,68,167,7,".247",".863",132,"4H7/9D3"],
+["Brent Rooker",39,2024,29,"OAK","AL",112,59,177,11,".293",".927",160,"D/79H"],
+["Brian Giles",39,1999,28,"PIT","NL",115,95,80,6,".315","1.032",164,"89/7D"],
+["Carlos Delgado",39,2001,29,"TOR","AL",102,111,136,3,".279",".948",160,"3/H"],
+["Carlos Peña",39,2009,31,"TBR","AL",100,87,163,3,".227",".893",107,"3/H"],
+["Cecil Fielder",39,1996,32,"DET,NYY","AL",117,87,139,2,".252",".834",149,"3D/H"],
+["Cody Bellinger",39,2017,21,"LAD","NL",97,64,146,10,".267",".933",128,"37/98HD"],
+["Darryl Strawberry",39,1987,25,"NYM","NL",104,97,122,36,".284",".981",151,"9/H"],
+["Darryl Strawberry",39,1988,26,"NYM","NL",101,85,127,29,".269",".911",146,"9/H"],
+["Eddie Mathews",39,1960,28,"MLN","NL",124,111,113,7,".277",".948",152,"5"],
+["Edwin Encarnación",39,2015,32,"TOR","AL",111,77,98,3,".277",".929",146,"D3/H"],
+["Frank Robinson",39,1962,26,"CIN","NL",136,76,62,18,".342","1.045",208,"97/H"],
+["Frank Thomas",39,2006,38,"OAK","AL",114,81,81,0,".270",".926",126,"D/H"],
+["Fred Lynn",39,1979,27,"BOS","AL",122,82,79,2,".333","1.059",177,"8/HD"],
+["Gary Sheffield",39,2003,34,"ATL","NL",132,86,55,18,".330","1.023",190,"9/H"],
+["George Springer",39,2019,29,"HOU","AL",96,67,113,6,".292",".974",140,"89D/H"],
+["Gorman Thomas",39,1982,31,"MIL","AL",112,84,143,3,".245",".850",139,"8/H"],
+["Greg Luzinski",39,1977,26,"PHI","NL",130,80,140,3,".309",".988",171,"7/H"],
+["Hack Wilson",39,1929,29,"CHC","NL",159,78,83,3,".345","1.044",198,"8"],
+["Harmon Killebrew",39,1966,30,"MIN","AL",110,103,98,0,".281",".929",160,"537/H"],
+["Henry Aaron",39,1959,25,"MLN","NL",123,51,54,8,".355","1.037",223,"98/5"],
+["Henry Aaron",39,1967,33,"ATL","NL",109,63,97,17,".307",".943",184,"98/H4"],
+["Jeff Bagwell",39,1994,26,"HOU","NL",116,65,65,15,".368","1.201",147,"3/H9"],
+["Jeff Bagwell",39,2001,33,"HOU","NL",130,106,135,11,".288",".966",173,"3/H"],
+["Jeff Bagwell",39,2003,35,"HOU","NL",100,88,119,11,".278",".897",168,"3/H"],
+["Jim Edmonds",39,2003,33,"STL","NL",89,77,127,1,".275","1.002",123,"8H/D7"],
+["Jim Rice",39,1977,24,"BOS","AL",114,53,120,5,".320",".969",206,"D97"],
+["Jim Rice",39,1979,26,"BOS","AL",130,57,97,9,".325",".977",201,"7D/9H"],
+["Jim Rice",39,1983,30,"BOS","AL",126,52,102,0,".305",".911",191,"7/D"],
+["Joe DiMaggio",39,1948,33,"NYY","AL",155,67,30,1,".320",".994",190,"8/H"],
+["José Ramírez",39,2018,25,"CLE","AL",105,106,80,34,".270",".939",156,"54/D"],
+["José Ramírez",39,2024,31,"CLE","AL",118,54,82,41,".279",".872",173,"5D"],
+["Juan González",39,1999,29,"TEX","AL",128,51,105,3,".326",".980",183,"9D"],
+["Ken Williams",39,1922,32,"SLB","AL",155,74,31,37,".332","1.040",194,"78"],
+["Kris Bryant",39,2016,24,"CHC","NL",102,75,154,8,".292",".939",176,"579/368D"],
+["Lee May",39,1971,28,"CIN","NL",98,42,135,3,".278",".864",154,"3/H"],
+["Marcell Ozuna",39,2024,33,"ATL","NL",104,74,170,1,".302",".925",183,"D"],
+["Mark McGwire",39,1990,26,"OAK","AL",108,110,116,2,".235",".859",123,"3/HD"],
+["Mark McGwire",39,1995,31,"OAK","AL",90,88,77,1,".274","1.125",87,"3D/H"],
+["Mark Teixeira",39,2009,29,"NYY","AL",122,81,114,2,".292",".948",178,"3/DH"],
+["Mark Teixeira",39,2011,31,"NYY","AL",111,76,110,4,".248",".835",146,"3/DH"],
+["Matt Kemp",39,2011,26,"LAD","NL",126,74,159,40,".324",".986",195,"8/DH"],
+["Matt Olson",39,2021,27,"OAK","AL",111,88,113,4,".271",".911",153,"3/D"],
+["Mike Trout",39,2018,26,"LAA","AL",79,122,124,24,".312","1.088",147,"8D/H"],
+["Mitch Haniger",39,2021,30,"SEA","AL",100,54,169,1,".253",".804",157,"9D"],
+["Mo Vaughn",39,1995,27,"BOS","AL",126,68,150,11,".300",".963",165,"3/D"],
+["Moisés Alou",39,2004,37,"CHC","NL",106,68,80,3,".293",".919",176,"7/DH"],
+["Mookie Betts",39,2023,30,"LAD","NL",107,96,107,14,".307",".987",179,"946/H"],
+["Nelson Cruz",39,2017,36,"SEA","AL",119,70,140,1,".288",".924",160,"D/9H"],
+["Norm Cash",39,1962,28,"DET","AL",89,104,82,6,".243",".894",123,"3/9H"],
+["Paul Konerko",39,2010,34,"CHW","AL",111,72,110,0,".312",".977",171,"3D/H"],
+["Rafael Palmeiro",39,1995,30,"BAL","AL",104,62,65,3,".310",".963",172,"3/H"],
+["Rafael Palmeiro",39,1996,31,"BAL","AL",142,95,96,8,".289",".927",181,"3/D"],
+["Rafael Palmeiro",39,2000,35,"TEX","AL",120,103,77,2,".288",".954",163,"3D/H"],
+["Reggie Jackson",39,1982,36,"CAL","AL",101,85,156,4,".275",".907",146,"9H/D"],
+["Richie Sexson",39,2005,30,"SEA","AL",121,89,167,1,".263",".910",147,"3/D"],
+["Robinson Canó",39,2016,33,"SEA","AL",103,47,100,0,".298",".882",195,"4/D"],
+["Roger Maris",39,1960,25,"NYY","AL",112,70,65,2,".283",".952",141,"9/8H"],
+["Rogers Hornsby",39,1925,29,"STL","NL",143,83,39,5,".403","1.245",203,"4/H"],
+["Rogers Hornsby",39,1929,33,"CHC","NL",149,87,65,2,".380","1.139",229,"4"],
+["Roy Sievers",39,1958,31,"WSH","AL",108,53,63,3,".295",".900",162,"73/H"],
+["Stan Musial",39,1948,27,"STL","NL",131,79,34,7,".376","1.152",230,"987/3"],
+["Vern Stephens",39,1949,28,"BOS","AL",159,101,73,2,".290",".930",177,"6"],
+["Vladimir Guerrero",39,2002,27,"MON","NL",111,84,70,40,".336","1.010",206,"9"],
+["Vladimir Guerrero",39,2004,29,"ANA","AL",126,52,74,15,".337",".989",206,"9D"],
+["Willie McCovey",39,1965,27,"SFG","NL",92,88,118,0,".276",".920",149,"3/H"],
+["Willie McCovey",39,1970,32,"SFG","NL",126,137,75,0,".289","1.056",143,"3/H"],
+["Adam Dunn",38,2009,29,"WSN","NL",105,116,177,0,".267",".928",146,"379/DH"],
+["Adam Dunn",38,2010,30,"WSN","NL",103,77,199,0,".260",".892",145,"3/HD"],
+["Adam Duvall",38,2021,32,"ATL,MIA","NL",113,35,174,5,".228",".772",117,"978H"],
+["Albert Belle",38,1993,26,"CLE","AL",129,76,96,23,".290",".922",172,"7/DH"],
+["Alfonso Soriano",38,2003,27,"NYY","AL",91,38,130,35,".290",".863",198,"4/H"],
+["Aramis Ramírez",38,2006,28,"CHC","NL",119,50,63,2,".291",".912",173,"5/H"],
+["Austin Riley",38,2022,25,"ATL","NL",93,57,168,2,".273",".878",168,"5/3H"],
+["Bob Cerv",38,1958,33,"KCA","AL",104,50,82,3,".305",".963",157,"7/H"],
+["Brian Giles",38,2002,31,"PIT","NL",103,135,74,15,".298","1.072",148,"7/8H"],
+["Carlos Beltrán",38,2004,27,"HOU,KCR","AL,NL",104,92,101,42,".267",".915",160,"8/H"],
+["Carlos Delgado",38,1998,26,"TOR","AL",115,73,139,3,".292",".978",155,"3/D"],
+["Carlos Delgado",38,2006,34,"NYM","NL",114,74,120,0,".265",".909",139,"3/HD"],
+["Carlos Delgado",38,2008,36,"NYM","NL",115,72,124,1,".271",".871",162,"3/HD"],
+["Chipper Jones",38,2001,29,"ATL","NL",102,98,82,9,".330","1.032",189,"5/7HD"],
+["Chris Davis",38,2016,30,"BAL","AL",84,88,219,1,".221",".792",125,"3/9D"],
+["Chuck Klein",38,1932,27,"PHI","NL",137,60,49,20,".348","1.050",226,"9"],
+["David Ortiz",38,2016,40,"BOS","AL",127,80,86,2,".315","1.021",169,"DH/3"],
+["Dean Palmer",38,1996,27,"TEX","AL",107,59,145,2,".280",".876",163,"5/D"],
+["Dean Palmer",38,1999,30,"DET","AL",100,57,153,3,".263",".857",147,"5/D"],
+["Edwin Encarnación",38,2017,34,"CLE","AL",107,104,133,2,".258",".881",143,"D3/H"],
+["Francisco Lindor",38,2018,24,"CLE","AL",92,70,107,25,".277",".871",183,"6/D"],
+["Frank Robinson",38,1956,20,"CIN","NL",83,64,95,8,".290",".936",166,"7/8H"],
+["Frank Thomas",38,1994,26,"CHW","AL",101,109,61,2,".353","1.217",141,"3D/H"],
+["Freddie Freeman",38,2019,29,"ATL","NL",121,87,127,6,".295",".938",176,"3/H"],
+["Giancarlo Stanton",38,2018,28,"NYY","AL",100,70,211,5,".266",".852",164,"D97/H"],
+["Gleyber Torres",38,2019,22,"NYY","AL",90,48,129,5,".278",".871",152,"64/DH"],
+["Gorman Thomas",38,1980,29,"MIL","AL",105,58,170,8,".239",".774",150,"8/D"],
+["Henry Aaron",38,1970,36,"ATL","NL",118,74,63,9,".298",".958",154,"9H3"],
+["Howard Johnson",38,1991,30,"NYM","NL",117,78,120,30,".259",".877",146,"596/H"],
+["J.D. Martinez",38,2015,27,"DET","AL",102,53,178,3,".282",".879",168,"9D/H"],
+["Jason Giambi",38,2001,30,"OAK","AL",120,129,83,2,".342","1.137",178,"3D/H"],
+["Jay Bell",38,1999,33,"ARI","NL",112,82,132,7,".289",".931",170,"4/HD6"],
+["Jeromy Burnitz",38,1998,29,"MIL","NL",125,70,158,7,".263",".838",160,"9/H8"],
+["Jim Lemon",38,1960,32,"WSH","AL",100,67,114,2,".269",".861",142,"7/H"],
+["Jim Thome",38,1996,25,"CLE","AL",116,123,141,2,".311","1.062",157,"5/HD"],
+["Joe Adcock",38,1956,28,"MLN","NL",103,32,86,1,".291",".934",132,"3/H"],
+["Joey Gallo",38,2021,27,"NYY,TEX","AL",77,111,213,6,".199",".808",99,"97D/H"],
+["Justin Smoak",38,2017,30,"TOR","AL",90,73,128,0,".270",".883",151,"3/HD"],
+["Kyle Schwarber",38,2019,26,"CHC","NL",92,70,156,2,".250",".871",132,"7H/D2"],
+["Kyle Schwarber",38,2024,31,"PHI","NL",104,106,197,5,".248",".851",142,"D/7H"],
+["Larry Walker",38,2001,34,"COL","NL",123,82,103,14,".350","1.111",174,"9/HD"],
+["Lee May",38,1969,26,"CIN","NL",110,45,142,5,".278",".860",169,"3/79H"],
+["Logan Morrison",38,2017,29,"TBR","AL",85,81,149,2,".246",".868",126,"3DH"],
+["Luis Robert Jr.",38,2023,25,"CHW","AL",80,30,172,20,".264",".857",144,"8/H"],
+["Magglio Ordóñez",38,2002,28,"CHW","AL",135,53,77,7,".320",".978",189,"9/HD"],
+["Manny Ramírez",38,2000,28,"CLE","AL",122,86,117,1,".351","1.154",154,"9D"],
+["Mark Teixeira",38,2004,24,"TEX","AL",112,68,117,4,".281",".929",153,"3/9DH"],
+["Matt Stairs",38,1999,31,"OAK","AL",102,89,124,2,".258",".899",137,"9/DH38"],
+["Matt Williams",38,1993,27,"SFG","NL",110,27,80,1,".294",".886",170,"5/H"],
+["Mel Ott",38,1932,23,"NYG","NL",123,100,39,6,".318","1.025",180,"9"],
+["Miguel Cabrera",38,2010,27,"DET","AL",126,89,95,3,".328","1.042",180,"3/D"],
+["Miguel Cabrera",38,2016,33,"DET","AL",108,75,116,0,".316",".956",188,"3/DH5"],
+["Mike Moustakas",38,2017,28,"KCR","AL",85,34,94,0,".272",".835",151,"5D/H"],
+["Mike Piazza",38,2000,31,"NYM","NL",113,58,69,4,".324","1.012",156,"2/HD"],
+["Mike Schmidt",38,1975,25,"PHI","NL",95,101,180,29,".249",".890",140,"56/H"],
+["Mike Schmidt",38,1976,26,"PHI","NL",107,100,149,14,".262",".900",153,"5"],
+["Mike Schmidt",38,1977,27,"PHI","NL",101,104,122,15,".274",".967",149,"5/H64"],
+["Moisés Alou",38,1998,31,"HOU","NL",124,84,87,11,".312",".981",182,"7/8HD"],
+["Nate Colbert",38,1970,24,"SDP","NL",86,56,150,3,".259",".836",148,"3/H5"],
+["Nate Colbert",38,1972,26,"SDP","NL",111,70,127,15,".250",".841",141,"3/H"],
+["Nolan Arenado",38,2018,27,"COL","NL",110,73,122,2,".297",".935",175,"5/DH"],
+["Pete Alonso",38,2025,30,"NYM","NL",126,61,162,1,".272",".871",170,"3/D"],
+["Prince Fielder",38,2011,27,"MIL","NL",120,107,106,1,".299",".981",170,"3/D"],
+["Rafael Devers",38,2021,24,"BOS","AL",113,62,143,5,".279",".890",165,"5/D4H"],
+["Rafael Palmeiro",38,1997,32,"BAL","AL",110,67,109,5,".254",".815",156,"3/DH"],
+["Rafael Palmeiro",38,2003,38,"TEX","AL",112,84,77,2,".260",".867",146,"D3/H"],
+["Ted Williams",38,1946,27,"BOS","AL",123,156,44,0,".342","1.164",176,"7"],
+["Ted Williams",38,1957,38,"BOS","AL",87,119,43,0,".388","1.257",163,"7/H"],
+["Troy Glaus",38,2006,29,"TOR","AL",104,86,134,3,".252",".868",136,"5/6HD"],
+["Vladimir Guerrero",38,1998,23,"MON","NL",109,42,95,11,".324",".960",202,"9/H"],
+["Wally Berger",38,1930,24,"BSN","NL",119,54,69,3,".310",".990",172,"7/H"],
+["Willie Mays",38,1963,32,"SFG","NL",103,66,83,8,".314",".962",187,"8/H6"],
+["Aaron Judge",37,2023,31,"NYY","AL",75,88,130,3,".267","1.019",98,"9D8/H"],
+["Al Rosen",37,1950,26,"CLE","AL",116,100,72,5,".287",".948",159,"5/H"],
+["Albert Belle",37,1999,32,"BAL","AL",117,101,82,17,".297",".941",181,"9/D"],
+["Albert Pujols",37,2001,21,"STL","NL",130,69,93,1,".329","1.013",194,"5379/DH"],
+["Albert Pujols",37,2008,28,"STL","NL",116,104,54,7,".357","1.114",187,"3/HD4"],
+["Albert Pujols",37,2011,31,"STL","NL",99,61,58,9,".299",".906",173,"3/5H"],
+["Austin Riley",37,2023,26,"ATL","NL",97,59,172,3,".281",".861",179,"5"],
+["Barry Bonds",37,1994,29,"SFG","NL",81,74,43,29,".312","1.073",122,"7/H"],
+["Barry Bonds",37,1998,33,"SFG","NL",122,130,92,28,".303","1.047",167,"7/H"],
+["Bobby Bonds",37,1977,31,"CAL","AL",115,74,141,41,".264",".862",156,"9D/H"],
+["Boog Powell",37,1969,27,"BAL","AL",121,72,76,1,".304",".942",162,"3H"],
+["Bret Boone",37,2001,32,"SEA","AL",141,40,110,5,".331",".950",206,"4/HD"],
+["Brian Giles",37,2001,30,"PIT","NL",95,90,67,13,".309",".994",178,"78"],
+["Carlos Lee",37,2006,30,"MIL,TEX","AL,NL",116,58,65,19,".300",".895",187,"7D/H"],
+["Carlton Fisk",37,1985,37,"CHW","AL",107,52,81,17,".238",".808",129,"2D/H"],
+["Charlie Blackmon",37,2017,30,"COL","NL",104,65,135,14,".331","1.000",213,"8/H"],
+["Chris Carter",37,2014,27,"HOU","AL",88,56,182,5,".227",".799",115,"D3/H7"],
+["Dale Murphy",37,1985,29,"ATL","NL",111,90,141,10,".300",".927",185,"8/H"],
+["Darryl Strawberry",37,1990,28,"NYM","NL",108,70,110,15,".277",".879",150,"9/H"],
+["Dave Kingman",37,1976,27,"NYM","NL",86,28,135,7,".238",".793",113,"93/7H"],
+["Dave Kingman",37,1982,33,"NYM","NL",99,59,156,4,".204",".717",109,"3/H"],
+["David Ortiz",37,2015,39,"BOS","AL",108,77,95,0,".273",".913",144,"D/3H"],
+["Dick Allen",37,1972,30,"CHW","AL",113,99,126,19,".308","1.023",156,"3/H5"],
+["Eddie Mathews",37,1956,24,"MLN","NL",95,91,86,6,".272",".892",150,"5/H"],
+["Edgar Martínez",37,2000,37,"SEA","AL",145,96,95,3,".324","1.002",180,"D/H3"],
+["Eric Davis",37,1987,25,"CIN","NL",100,84,134,50,".293",".991",139,"8/7H"],
+["Ernie Banks",37,1962,31,"CHC","NL",104,30,71,5,".269",".809",164,"3/H5"],
+["Frank Robinson",37,1961,25,"CIN","NL",124,71,64,22,".323","1.015",176,"97/8H5"],
+["Franmil Reyes",37,2019,23,"CLE,SDP","AL,NL",81,47,156,0,".249",".822",123,"9DH"],
+["Fred McGriff",37,1993,29,"ATL,SDP","NL",101,76,106,5,".291",".924",162,"3/H"],
+["Gabby Hartnett",37,1930,29,"CHC","NL",122,55,62,0,".339","1.034",172,"2/H"],
+["Giancarlo Stanton",37,2012,22,"MIA","NL",86,46,143,6,".290",".969",130,"9/HD"],
+["Giancarlo Stanton",37,2014,24,"MIA","NL",105,94,170,13,".288",".950",155,"9/DH"],
+["Goose Goslin",37,1930,29,"SLB,WSH","AL",138,67,54,17,".308",".983",180,"7"],
+["Graig Nettles",37,1977,32,"NYY","AL",107,68,79,2,".255",".829",150,"5/DH"],
+["Gunnar Henderson",37,2024,23,"BAL","AL",92,78,159,21,".281",".893",177,"6/D"],
+["Hank Sauer",37,1952,35,"CHC","NL",121,77,92,1,".270",".892",153,"7"],
+["Jason Giambi",37,2006,35,"NYY","AL",113,110,106,2,".253",".971",113,"D3/H"],
+["Jeff Kent",37,2002,34,"SFG","NL",108,52,101,5,".313",".933",195,"4/3H"],
+["Jeromy Burnitz",37,2004,35,"COL","NL",110,58,124,5,".283",".916",153,"987/HD"],
+["Jim Thome",37,2000,29,"CLE","AL",106,118,171,1,".269",".929",150,"3D/H"],
+["Jimmie Foxx",37,1930,22,"PHA","AL",156,93,66,7,".335","1.066",188,"3"],
+["Jo Adell",37,2025,26,"LAA","AL",98,33,151,5,".236",".778",124,"89/HD"],
+["Joey Votto",37,2010,26,"CIN","NL",113,91,125,16,".324","1.024",177,"3/H"],
+["Josh Bell",37,2019,26,"PIT","NL",116,74,118,0,".277",".936",146,"3/DH"],
+["Josh Donaldson",37,2016,30,"TOR","AL",99,109,119,7,".284",".953",164,"5D/H"],
+["Josh Donaldson",37,2019,33,"ATL","NL",94,100,155,4,".259",".900",142,"5/HD"],
+["José Canseco",37,1990,25,"OAK","AL",101,72,158,19,".274",".914",132,"9D/H"],
+["Lou Gehrig",37,1937,34,"NYY","AL",158,127,49,4,".351","1.116",200,"3"],
+["Manny Machado",37,2016,23,"BAL","AL",96,48,120,0,".294",".876",188,"56"],
+["Manny Machado",37,2018,25,"BAL,LAD","AL,NL",107,70,104,14,".297",".905",188,"65"],
+["Manny Ramírez",37,2003,31,"BOS","AL",104,97,94,3,".325","1.014",185,"7D/H"],
+["Manny Ramírez",37,2008,36,"BOS,LAD","AL,NL",121,87,124,3,".332","1.031",183,"7D/H"],
+["Marcell Ozuna",37,2017,26,"MIA","NL",124,64,144,1,".312",".924",191,"7/H8D9"],
+["Mark Reynolds",37,2011,27,"BAL","AL",86,75,196,6,".221",".806",118,"53/H"],
+["Mickey Mantle",37,1955,23,"NYY","AL",99,113,97,8,".306","1.042",158,"8/H6"],
+["Miguel Cabrera",37,2008,25,"DET","AL",127,56,126,1,".292",".887",180,"35/DH"],
+["Mike Schmidt",37,1986,36,"PHI","NL",119,89,84,1,".290",".937",160,"53/H"],
+["Nelson Cruz",37,2018,37,"SEA","AL",97,55,122,1,".256",".850",133,"D/9H"],
+["Nolan Arenado",37,2017,26,"COL","NL",130,62,106,3,".309",".959",187,"5/H"],
+["Pat Burrell",37,2002,25,"PHI","NL",116,89,153,1,".282",".920",165,"7/H"],
+["Pete Alonso",37,2021,26,"NYM","NL",94,60,127,3,".262",".863",147,"3/DH"],
+["Rafael Devers",37,2026,29,"SFG","NL",98,69,161,0,".258",".865",144,"3D"],
+["Rafael Palmeiro",37,1993,28,"TEX","AL",105,73,85,22,".295",".926",176,"3/H"],
+["Ralph Kiner",37,1952,29,"PIT","NL",87,110,77,3,".244",".884",126,"7"],
+["Rich Aurilia",37,2001,29,"SFG","NL",97,47,83,1,".324",".941",206,"6/H"],
+["Rocky Colavito",37,1962,28,"DET","AL",112,96,68,2,".273",".885",164,"7"],
+["Ryan Braun",37,2008,24,"MIL","NL",106,42,129,14,".285",".888",174,"7/HD"],
+["Ryan Ludwick",37,2008,29,"STL","NL",113,62,146,4,".299",".966",161,"978H"],
+["Tony Pérez",37,1969,27,"CIN","NL",122,63,131,4,".294",".883",185,"5"],
+["Trevor Story",37,2018,25,"COL","NL",108,47,168,27,".291",".914",174,"6/H"],
+["Troy Glaus",37,2005,28,"ARI","NL",97,84,145,4,".258",".885",139,"5/HD"],
+["Willie Mays",37,1966,35,"SFG","NL",103,70,81,5,".288",".924",159,"8/9H7"],
+["Yordan Alvarez",37,2022,25,"HOU","AL",97,78,106,1,".306","1.019",144,"D7/H"]];
+const R=DATA.map((d,i)=>({i,n:d[0],hr:d[1],y:d[2],a:d[3],t:d[4],lg:d[5],rbi:d[6],bb:d[7],so:d[8],sb:d[9],ba:d[10],ops:d[11],h:d[12],p:d[13]}));
+const MAXY=Math.max(...R.map(r=>r.y)),CUT=Math.min(...R.map(r=>r.hr)); // totals equal to CUT may be missing from the export
+const FULL={NYY:'Yankees',SFG:'Giants',NYG:'Giants',CHC:'Cubs',PHI:'Phillies',SEA:'Mariners',TEX:'Rangers',WSA:'Senators',ATL:'Braves',MLN:'Braves',BOS:'Red Sox',BAL:'Orioles',DET:'Tigers',CIN:'Reds',TOR:'Blue Jays',CLE:'Indians/Guardians',MIL:'Brewers',MIN:'Twins',STL:'Cardinals',LAD:'Dodgers',PIT:'Pirates',OAK:'Athletics',PHA:'Athletics',COL:'Rockies',HOU:'Astros',LAA:'Angels',ANA:'Angels',ARI:'Diamondbacks',NYM:'Mets',CHW:'White Sox',KCR:'Royals',MIA:'Marlins',SDP:'Padres',TBD:'Rays',TBR:'Rays',WSN:'Nationals',MON:'Expos',BRO:'Dodgers',BSN:'Braves',KCA:'Athletics',WSH:'Senators',SLB:'Browns',FLA:'Marlins',CAL:'Angels'};
+const HIST={TBD:'Devil Rays'};
+const FRAN={NYG:'SFG',MLN:'ATL',PHA:'OAK',WSA:'TEX',ANA:'LAA',TBD:'TBR',MON:'WSN',BRO:'LAD',BSN:'ATL',KCA:'OAK',WSH:'MIN',SLB:'BAL',FLA:'MIA',CAL:'LAA'};
+const fr=c=>FRAN[c]||c,codes=r=>r.t.split(',').map(fr);
+const nick=r=>r.t.split(',').map(c=>c==='CLE'?(r.y>=2022?'Guardians':'Indians'):HIST[c]||FULL[c]||c).join(' and ');
+const PLACE={ATL:'Atlanta',ARI:'Arizona',BAL:'Baltimore',BOS:'Boston',CHC:'Chicago',CHW:'Chicago',CIN:'Cincinnati',CLE:'Cleveland',COL:'Colorado',DET:'Detroit',HOU:'Houston',KCR:'Kansas City',LAA:'Los Angeles',LAD:'Los Angeles',MIA:'Miami',MIL:'Milwaukee',MIN:'Minnesota',NYM:'New York',NYY:'New York',OAK:'Oakland',PHI:'Philadelphia',PIT:'Pittsburgh',SDP:'San Diego',SEA:'Seattle',SFG:'San Francisco',STL:'St. Louis',TBR:'Tampa Bay',TEX:'Texas',TOR:'Toronto',WSN:'Washington'};
+const TEAMS=[...new Set(R.flatMap(codes))].sort();
+const OLD={SFG:'incl. New York',ATL:'incl. Boston, Milwaukee',OAK:'incl. Philadelphia, Kansas City',LAD:'incl. Brooklyn',MIN:'incl. Senators to 1960',BAL:'incl. St. Louis Browns',TEX:'incl. Senators from 1961',WSN:'incl. Expos'};
+const teamLabel=c=>(PLACE[c]||c)+' '+(c==='CLE'?'Guardians/Indians':FULL[c]||c)+(OLD[c]?' ('+OLD[c]+')':'');
+const PN={1:'Pitcher',2:'Catcher',3:'First base',4:'Second base',5:'Third base',6:'Shortstop',7:'Left field',8:'Center field',9:'Right field',D:'Designated hitter'};
+const POS=[['Any position',null],['Any outfield','789'],['First base','3'],['Left field','7'],['Center field','8'],['Right field','9'],['Third base','5'],['Shortstop','6'],['Second base','4'],['Catcher','2'],['Designated hitter','D']];
+const ERAS=[['All eras',0,9999],['1920–1945',1920,1945],['1946–1968',1946,1968],['1969–1992',1969,1992],['1993–2009',1993,2009],['2010–now',2010,9999]];
+const LGS=['Both','AL','NL'],LENS=[60,120];
+const DIFF=[{n:'Rookie',d:'3 choices, 15 s each',k:3,lim:15,pts:100,pen:0},{n:'All-Star',d:'4 choices, 12 s each',k:4,lim:12,pts:150,pen:2},{n:'Hall of Fame',d:'4 close choices, 9 s, misses cost 4 s',k:4,lim:9,pts:220,pen:4}];
+DIFF[1].d='4 choices, 12 s, misses cost 2 s';
+const pool=c=>R.filter(r=>r.y>=ERAS[c.era][1]&&r.y<=ERAS[c.era][2]&&(!c.team||codes(r).includes(TEAMS[c.team-1]))&&(!c.lg||r.lg.split(',').includes(LGS[c.lg]))&&(!c.pos||POS[c.pos][1].includes(r.p[0])));
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const by={};R.forEach(r=>(by[r.n]=by[r.n]||[]).push(r));
+const best=n=>Math.max(...by[n].map(r=>r.hr)),c50=n=>by[n].filter(r=>r.hr>=50).length,c40=n=>by[n].filter(r=>r.hr>=40).length;
+
+// Same settings + seed always give the same questions, on every device.
+function deck(cfg,seed){
+  const rnd=rng(seed),P=pool(cfg),D=DIFF[cfg.diff],hard=cfg.diff,ri=n=>Math.floor(rnd()*n),pick=a=>a[ri(a.length)];
+  const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  const uniq=a=>[...new Set(a)];
+  // choose k-1 wrong answers; Hall of Fame draws from the closest candidates, Rookie from anywhere
+  const near=(a,k,f)=>{a=mix(uniq(a));if(hard===2)a=a.map((x,i)=>[f(x),i,x]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).slice(0,k+4).map(x=>x[2]);return mix(a).slice(0,k)};
+  const names=(r,ok)=>{const o=R.filter(x=>x.n!==r.n&&ok(x)).map(x=>x.n);return near(o,D.k-1,n=>Math.min(...by[n].map(x=>Math.abs(x.y-r.y)*.6+Math.abs(x.hr-r.hr)))-(by[n].some(x=>x.t===r.t)?4:0))};
+  const nums=(v,step,lo,hi)=>{const s=new Set([v]);let g=0;while(s.size<D.k&&g++<200){const x=v+(1+ri(4))*step*(rnd()<.5?-1:1);if(x>=lo&&x<=hi)s.add(x)}return[...s].filter(x=>x!==v)};
+  const mk=(r,q,a,w,x,st)=>({r:r.i,q,a:String(a),w:w.map(String),x,st});
+  const line=r=>`${r.n}: ${r.hr} homers for the ${r.y} ${nick(r)}`;
+  const most=(r,get,q,fmt,gaps)=>{const g=gaps[hard],c=R.filter(x=>x.n+x.y!==r.n+r.y&&get(r)-get(x)>=g&&x.n!==r.n);if(c.length<D.k-1)return;
+    const w=near(c.map(x=>x.i),D.k-1,i=>get(r)-get(R[i])).map(i=>R[i]);const L=x=>x.n+', '+x.y;return mk(r,q,L(r),w.map(L),`${L(r)}: ${fmt(r)}`)};
+  const T={
+    who:r=>mk(r,`Who hit ${r.hr} home runs for the ${r.y} ${nick(r)}?`,r.n,names(r,x=>!by[x.n].some(z=>z.y===r.y&&z.hr===r.hr||r.hr<=CUT&&codes(z).some(c=>codes(r).includes(c)))),line(r)),
+    hr:r=>mk(r,`How many home runs did ${r.n} hit in ${r.y}?`,r.hr,nums(r.hr,hard===2?1:hard?2:4,30,76),line(r)),
+    team:r=>r.t.includes(',')?0:mk(r,`Which team was ${r.n} on when he hit ${r.hr} in ${r.y}?`,nick(r),near(R.filter(x=>!x.t.includes(',')&&nick(x)!==nick(r)).map(nick),D.k-1,n=>R.some(x=>nick(x)===n&&x.lg===r.lg&&Math.abs(x.y-r.y)<15)?0:1),line(r)),
+    year:r=>r.hr<=CUT||by[r.n].filter(x=>x.hr===r.hr).length>1?0:mk(r,`In which year did ${r.n} hit ${r.hr} home runs?`,r.y,nums(r.y,hard===2?1:hard?2:6,1919,MAXY),line(r)),
+    line:r=>({...mk(r,'Whose season is this?',r.n,names(r,()=>true),line(r)),st:[['HR',r.hr],['RBI',r.rbi],['BA',r.ba],['OPS',r.ops],...(hard===2?[['SB',r.sb]]:[['Year',r.y]])]}),
+    mhr:r=>most(r,x=>x.hr,'Which season had the most home runs?',x=>x.hr+' homers',[6,3,1]),
+    mrbi:r=>most(r,x=>x.rbi,'Which season had the most RBI?',x=>x.rbi+' RBI',[20,10,2]),
+    mba:r=>most(r,x=>Math.round(x.ba*1000),'Which season had the highest batting average?',x=>x.ba,[30,15,4]),
+    msb:r=>most(r,x=>x.sb,'Which of these sluggers stole the most bases that year?',x=>x.sb+' steals',[10,5,1]),
+    mso:r=>most(r,x=>x.so,'Which season had the most strikeouts?',x=>x.so+' strikeouts',[40,20,5]),
+    pos:r=>{const m=r.p.split('/')[0];return mk(r,`Where did ${r.n} play most in ${r.y}?`,PN[r.p[0]],mix('2345 6789D'.replace(' ','').split('').filter(c=>!m.includes(c))).slice(0,D.k-1).map(c=>PN[c]),`${r.n}, ${r.y}: mostly ${PN[r.p[0]].toLowerCase()}`)},
+    age:r=>mk(r,`How old was ${r.n} at midseason when he hit ${r.hr} in ${r.y}?`,r.a,nums(r.a,hard===2?1:hard?2:3,19,43),`${r.n} was ${r.a} on June 30, ${r.y}`),
+    lg:r=>r.lg.includes(',')?0:mk(r,`${r.n}, ${r.hr} homers in ${r.y}. Which league?`,r.lg==='AL'?'American League':'National League',[r.lg==='AL'?'National League':'American League'],line(r)),
+    bbso:r=>r.bb===r.so?0:mk(r,`Which did ${r.n} have more of in ${r.y}?`,r.bb>r.so?'Walks':'Strikeouts',[r.bb>r.so?'Strikeouts':'Walks'],`${r.n}, ${r.y}: ${r.bb} walks, ${r.so} strikeouts`),
+    fifty:r=>{const v=c50(r.n);return v?mk(r,`Through ${MAXY}, how many seasons of 50 or more homers did ${r.n} have?`,v,mix([0,1,2,3,4,5,6].filter(x=>x!==v&&x&&Math.abs(x-v)<4)).slice(0,D.k-1),`${r.n}: ${v} (${by[r.n].filter(x=>x.hr>=50).map(x=>x.y).sort().join(', ')})`):0},
+    forty:r=>{const v=c40(r.n);return v?mk(r,`Through ${MAXY}, how many seasons of 40 or more homers did ${r.n} have?`,v,mix([1,2,3,4,5,6,7,8,9,10,11,12].filter(x=>x!==v&&Math.abs(x-v)<4)).slice(0,D.k-1),`${r.n}: ${v} (${by[r.n].filter(x=>x.hr>=40).map(x=>x.y).sort().join(', ')})`):0},
+    never:r=>c50(r.n)?0:mk(r,`Through ${MAXY}, who never hit 50 in a season?`,r.n,near(Object.keys(by).filter(c50),D.k-1,n=>Math.min(...by[n].map(x=>Math.abs(x.y-r.y)))),`${r.n} topped out at ${best(r.n)}`),
+    lead:r=>{if(r.hr<=CUT||r.lg.includes(','))return 0;if(R.some(x=>x!==r&&x.y===r.y&&x.lg.includes(r.lg)&&x.hr>=r.hr))return 0;
+      return mk(r,`Who led the ${r.lg} in home runs in ${r.y}?`,r.n,names(r,()=>true),line(r))}
+  };
+  const W=[{who:4,team:4,mhr:4,lg:2,bbso:1,fifty:1,forty:1,never:2,hr:1,lead:1,line:1,pos:1},{who:4,team:3,mhr:3,hr:2,year:2,line:3,mrbi:2,mba:1,msb:1,mso:1,pos:2,bbso:1,fifty:1,forty:1,never:2,lead:2,age:1},{who:3,hr:2,year:3,line:4,mhr:2,mrbi:2,mba:2,msb:2,mso:2,pos:2,age:2,fifty:1,forty:1,never:2,lead:3,team:1}][cfg.diff];
+  const bag=Object.keys(W).flatMap(k=>Array(W[k]).fill(k)),out=[],used=new Set;let last=[],lt='';
+  if(!P.length)return out;
+  const fame=P.filter(r=>r.hr>=50||by[r.n].length>=5),base=!hard&&fame.length>=15?fame:P;
+  for(let g=0;g<6000&&out.length<80;g++){
+    const k=pick(bag),r=pick(base);
+    // give up on variety before giving up on having a full deck
+    if(g<4000&&(k===lt||base.length>5&&last.includes(r.n)))continue;
+    const single=k==='fifty'||k==='forty'||k==='never',id=k+(single?r.n:r.i);if(used.has(id))continue;
+    const q=T[k](r);if(!q)continue;
+    const need=k==='lg'||k==='bbso'?1:D.k-1;if(q.w.length<need||new Set([q.a,...q.w]).size!==need+1)continue;
+    used.add(id);q.k=k;q.o=mix([q.a,...q.w]);out.push(q);lt=k;last=[r.n,...last].slice(0,3);
+  }
+  return out;
+}
+// Score is a pure function of the timeline, so a challenge only has to carry [tenths of a second, right?] pairs.
+function tally(cfg,tl){const D=DIFF[cfg.diff],s={score:0,right:0,n:0,streak:0,top:0,used:0,marks:[[0,0]]};
+  for(const[dt,ok]of tl){s.n++;s.used+=dt/10;if(ok){const m=Math.min(3,1+Math.floor(s.streak/4));s.streak++;s.right++;s.top=Math.max(s.top,s.streak);s.score+=Math.round((D.pts+D.pts/2*Math.max(0,1-dt/10/D.lim))*m/5)*5}else{s.streak=0;s.used+=D.pen}s.marks.push([s.used,s.score])}return s}
+const at=(marks,t)=>{let v=0;for(const m of marks)if(m[0]<=t)v=m[1];return v};
+const b36=(n,l)=>Math.round(n).toString(36).padStart(l,'0');
+const sum=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%46656;return b36(h,3)};
+const cs=c=>[c.diff,c.len,c.era,c.lg,c.pos].map(x=>b36(x,1)).join('')+b36(c.team,2);
+const uncs=s=>{const[a,b,c,d,e]=[...s].map(x=>parseInt(x,36)),t=parseInt(s.slice(5,7),36),o={diff:a,len:b,era:c,lg:d,pos:e,team:t};return DIFF[a]&&LENS[b]&&ERAS[c]&&LGS[d]&&POS[e]&&t>=0&&t<=TEAMS.length?o:null};
+const VER=sum(JSON.stringify(DATA)).slice(0,2);
+function enc(c,seed,name,tl){const nm=[...new TextEncoder().encode(name)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const s='1'+VER+cs(c)+b36(seed,6)+'-'+nm+'-'+tl.map(([d,o])=>b36(Math.min(647,d)*2+(o?1:0),2)).join('');return'c-'+s+'-'+sum(s)}
+function dec(s){const m=/c-([0-9a-z]{16})-([0-9a-f]*)-([0-9a-z]*)-([0-9a-z]{3})/.exec(String(s).toLowerCase());if(!m)return{err:'That does not look like a full challenge code.'};
+  const b=m[1]+'-'+m[2]+'-'+m[3];if(sum(b)!==m[4])return{err:'Part of that code is missing or changed. Ask for it again.'};
+  if(m[1].slice(0,3)!=='1'+VER)return{err:'That challenge was made before the question set changed, so it can’t be replayed.'};
+  const cfg=uncs(m[1].slice(3,10));if(!cfg||m[3].length%2||m[2].length%2||m[3].length>160)return{err:'That code is damaged.'};
+  const name=new TextDecoder().decode(new Uint8Array((m[2].match(/../g)||[]).map(x=>parseInt(x,16)))).slice(0,12)||'Rival';
+  return{cfg,seed:parseInt(m[1].slice(10),36),name,tl:(m[3].match(/../g)||[]).map(x=>{const v=parseInt(x,36);return[v>>1,v&1]})}}
+// Computer opponent for a first run: plausible reaction times and hit rate per level
+function robot(cfg,seed){const r=rng(seed^99991),D=DIFF[cfg.diff],tl=[];let u=0;while(tl.length<80){const dt=Math.round(25+r()*(D.lim*10-60)*.6),ok=r()<[.68,.6,.5][cfg.diff]?1:0;u+=dt/10+(ok?0:D.pen);if(u>LENS[cfg.len])break;tl.push([dt,ok])}return tl}
+/*END*/
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>Number(n).toLocaleString('en-US');
+const URL_='https://claude.ai/artifact/GKuyTJUXN3aeTy8EKcy8rf';
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem('lbd-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('lbd-'+k,JSON.stringify(v))}catch{}}};
+let cfg={diff:1,len:1,era:0,lg:0,pos:0,team:0,...(uncs(mem.get('cfg','')||'x')||{})};
+const show=id=>{for(const s of['home','dare','live','game','over'])$(s).hidden=s!==id;scrollTo(0,0)};
+const me=()=>($('nick').value.trim()||'Slugger').slice(0,12);
+const newSeed=()=>Math.floor(Math.random()*2e9);
+const cfgText=c=>[DIFF[c.diff].n,LENS[c.len]===120?'2:00 clock':'1:00 clock',c.era&&ERAS[c.era][0],c.lg&&LGS[c.lg],c.team&&teamLabel(TEAMS[c.team-1]),c.pos&&POS[c.pos][0].toLowerCase()].filter(Boolean).join(', ');
+
+// ---------- setup ----------
+const seg=(id,key,opts)=>{$(id).innerHTML=opts.map((o,i)=>`<label><input type="radio" name="${key}" id="${key}${i}" value="${i}"><span>${o}</span></label>`).join('');$(id).addEventListener('change',e=>{cfg[key]=+e.target.value;sync()})};
+seg('f-diff','diff',DIFF.map(d=>`${d.n}<small>${d.d}</small>`));seg('f-len','len',['1 minute','2 minutes']);seg('f-lg','lg',LGS);seg('f-era','era',ERAS.map(e=>e[0]));
+$('team').innerHTML='<option value="0">Any team</option>'+TEAMS.map((t,i)=>[teamLabel(t),i+1]).sort((a,b)=>a[0]<b[0]?-1:1).map(([l,i])=>`<option value="${i}">${esc(l)}</option>`).join('');
+$('pos').innerHTML=POS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+$('team').onchange=e=>{cfg.team=+e.target.value;sync()};$('pos').onchange=e=>{cfg.pos=+e.target.value;sync()};
+const MIN=3;
+function sync(){for(const k of['diff','len','lg','era'])$(k+cfg[k]).checked=true;$('team').value=cfg.team;$('pos').value=cfg.pos;
+  const n=pool(cfg).length;$('count').textContent=n;const bad=n<MIN;$('play').disabled=$('golive').disabled=bad;
+  $('poolnote').textContent=bad?'Too few to play. Loosen a filter.':n<10?'Small set, so players will repeat.':'Every question is about one of these.';mem.set('cfg',cs(cfg))}
+$('nick').value=mem.get('nick','');$('nick').oninput=()=>mem.set('nick',$('nick').value);
+function rivalList(){const r=Object.entries(mem.get('h2h',{})).sort((a,b)=>b[1].t-a[1].t).slice(0,6);$('rivals').hidden=!r.length;$('rvlist').innerHTML=r.map(([n,v])=>`<li><b>${esc(n)}</b><span>You lead ${v.w}–${v.l}</span></li>`.replace(/You lead (\d+)–(\d+)/,(m,w,l)=>+w>+l?`You lead ${w}–${l}`:+w<+l?`They lead ${l}–${w}`:`Tied ${w}–${l}`)).join('')}
+function record(n,mine,theirs){if(mine===theirs)return;const h=mem.get('h2h',{}),v=Object.hasOwn(h,n)?h[n]:{w:0,l:0};mine>theirs?v.w++:v.l++;v.t=Date.now();h[n]=v;mem.set('h2h',h)}
+const goHome=()=>{leave();if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash=''}rivalList();sync();show('home')};
+
+// ---------- the drill ----------
+let G=null,tick=0,timers=[];
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t)};
+const stop=()=>{clearInterval(tick);timers.forEach(clearTimeout);timers=[]};
+function start(c,seed,rival,name){ // rival: {name,marks} for a recorded run, or {live:true}
+  stop();G={cfg:c,seed,rival,name:name||me(),deck:deck(c,seed),tl:[],miss:[],i:-1,open:false};show('game');
+  $('g-me').textContent=G.name;hud(0);$('g-fb').textContent='';$('g-shot').style.transform='';$('g-shot').className='';
+  let n=3;const cd=()=>{if(!n)return next();$('g-q').innerHTML=`<div class="num cd">${n}</div>`;n--;later(cd,700)};cd()}
+function next(){G.i++;const q=G.deck[G.i],s=tally(G.cfg,G.tl);if(!q||s.used>=LENS[G.cfg.len])return finish();
+  $('g-fb').textContent='';$('g-q').innerHTML=`<h2>${esc(q.q)}</h2>${q.st?`<div class="stat">${q.st.map(([a,b])=>`<div><span class="num">${esc(b)}</span>${a}</div>`).join('')}</div>`:''}<div class="ops">${q.o.map((o,i)=>`<button data-i="${i}"><kbd>${i+1}</kbd>${esc(o)}</button>`).join('')}</div>`;
+  G.t0=performance.now();G.base=s.used;G.open=true;clearInterval(tick);tick=setInterval(beat,80);beat()}
+function beat(){if(!G?.open)return;const D=DIFF[G.cfg.diff],e=(performance.now()-G.t0)/1000;if(G.base+e>=LENS[G.cfg.len])return finish();
+  if(e>=D.lim)return answer(-1);const f=1-e/D.lim;$('g-shot').style.transform=`scaleX(${f})`;$('g-shot').className=f<.3?'hot':'';hud(G.base+e)}
+function hud(t){const left=Math.max(0,LENS[G.cfg.len]-t),c=Math.ceil(left),s=tally(G.cfg,G.tl);$('g-clk').textContent=Math.floor(c/60)+':'+String(c%60).padStart(2,'0');$('g-clk').classList.toggle('hot',left<=10);
+  $('g-s').textContent=fmt(s.score);const r=rivalNow(t);$('g-rv').textContent=r?r.name:'';$('g-rs').textContent=r?fmt(r.score):'';
+  const P=[[95,150],[168,92],[95,27],[22,92]][s.streak%4];$('runner').setAttribute('style',`transform:translate(${P[0]}px,${P[1]}px)`);
+  const m=Math.min(3,1+Math.floor(s.streak/4));$('g-mult').textContent=m===3?'Points ×3':`Points ×${m}, ${4-s.streak%4} more for ×${m+1}`}
+function rivalNow(t){const r=G.rival;if(!r)return null;if(r.live){const p=table().filter(x=>!x.me)[0];return p?{name:p.n,score:p.sc}:null}return{name:r.name,score:at(r.marks,t)}}
+function answer(i){if(!G.open)return;G.open=false;clearInterval(tick);const q=G.deck[G.i],D=DIFF[G.cfg.diff],dt=Math.min(D.lim*10,Math.max(1,Math.round((performance.now()-G.t0)/100))),ok=i>=0&&q.o[i]===q.a;
+  const before=tally(G.cfg,G.tl).score;G.tl.push([dt,ok?1:0]);const s=tally(G.cfg,G.tl);
+  document.querySelectorAll('.ops button').forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.a)b.className='yes';else if(j===i)b.className='no'});
+  if(!ok)G.miss.push({q,pick:i<0?'Out of time':q.o[i]});
+  $('g-fb').textContent=ok?`+${s.score-before}`:(i<0?'Time. ':'')+q.x+(D.pen?` (−${D.pen} s)`:'');hud(s.used);sendLive('play');later(next,ok?420:1500)}
+$('g-q').addEventListener('click',e=>{const b=e.target.closest('.ops button');if(b)answer(+b.dataset.i)});
+addEventListener('keydown',e=>{if($('game').hidden||e.repeat||e.metaKey||e.ctrlKey)return;const i=+e.key-1;if(G?.open&&i>=0&&i<G.deck[G.i].o.length){e.preventDefault();answer(i)}});
+$('g-quit').onclick=()=>finish();
+
+function finish(){if(!G||G.done)return;G.done=true;G.open=false;stop();const s=tally(G.cfg,G.tl);
+  // the last answer can start before the horn; its points stand
+  const runs=mem.get('runs',{});runs[cs(G.cfg)+G.seed+'|'+G.name]={tl:G.tl,t:Date.now()};mem.set('runs',Object.fromEntries(Object.entries(runs).sort((a,b)=>b[1].t-a[1].t).slice(0,30)));
+  const bk='best-'+cs(G.cfg),b=mem.get(bk,null);G.newBest=s.score>0&&(!b||s.score>b.score);if(G.newBest&&G.name===me())mem.set(bk,{score:s.score,tl:G.tl});
+  if(G.rival&&!G.rival.live&&G.rival.person)record(G.rival.name,s.score,G.rival.marks.at(-1)[1]);
+  sendLive('done');results()}
+function results(){const s=tally(G.cfg,G.tl),live=G.rival?.live,rs=live?table():[{n:G.name,sc:s.score,me:1},...(G.rival?[{n:G.rival.name,sc:G.rival.marks.at(-1)[1]}]:[])].sort((a,b)=>b.sc-a.sc);
+  const playing=live&&rs.some(r=>r.st!=='done'),riv=rs.filter(r=>!r.me)[0];show('over');
+  if(live&&!playing&&!G.logged){G.logged=1;rs.filter(r=>!r.me).forEach(r=>record(r.n,s.score,r.sc))}
+  $('o-t').textContent=playing?'Waiting on the field':!riv?`${fmt(s.score)} points`:s.score>riv.sc?`You beat ${riv.n}`:s.score<riv.sc?`${riv.n} wins this one`:`Dead even with ${riv.n}`;
+  if(!live&&G.name!==me()&&riv)$('o-t').textContent=s.score>riv.sc?`${G.name} beats ${riv.n}`:s.score<riv.sc?`${riv.n} holds off ${G.name}`:'Dead even';
+  $('o-sub').textContent=cfgText(G.cfg)+(G.newBest&&G.name===me()?'. New personal best.':'');
+  bars(rs);
+  $('o-st').innerHTML=[[`${s.right}/${s.n}`,'answered right'],[s.n?Math.round(s.right/s.n*100)+'%':'0%','accuracy'],[s.top,'longest streak'],[s.n?(G.tl.reduce((a,x)=>a+x[0],0)/10/s.n).toFixed(1)+' s':'0 s','per question']].map(x=>`<div><span class="num">${x[0]}</span>${x[1]}</div>`).join('');
+  $('o-code').value=enc(G.cfg,G.seed,G.name,G.tl);$('o-msg').textContent='';$('o-sh').textContent=G.rival?.person?`Send ${G.rival.name} your run`:'Dare someone to beat it';
+  $('o-again').textContent=live?'Back to the dugout':'Play again';$('o-pass').hidden=!!live;
+  $('o-mw').hidden=!G.miss.length;$('o-miss').innerHTML=G.miss.map(m=>`<li><b>${esc(m.q.q)}${m.q.st?' '+esc(m.q.st.map(x=>x[1]+' '+x[0]).join(', ')):''}</b>${esc(m.q.a)}. <span class="soft">${esc(m.q.x)}. You: ${esc(m.pick)}</span></li>`).join('')}
+function bars(rs){const mx=Math.max(1,...rs.map(r=>r.sc));$('o-bars').innerHTML=rs.map(r=>`<div class="bar ${r.me?'me':''}"><span>${esc(r.n)}${r.st&&r.st!=='done'?' …':''}</span><i style="width:${r.sc/mx*100}%"></i><span class="num">${fmt(r.sc)}</span></div>`).join('')}
+function solo(){const b=mem.get('best-'+cs(cfg),null),seed=newSeed();start({...cfg},seed,b?{name:'Your best',marks:tally(cfg,b.tl).marks}:{name:'Computer',marks:tally(cfg,robot(cfg,seed)).marks})}
+$('play').onclick=solo;$('o-home').onclick=goHome;
+$('o-again').onclick=()=>{if(G.rival?.live)return lobby();cfg={...G.cfg};solo()};
+$('o-copy').onclick=async()=>{const s=tally(G.cfg,G.tl),c=$('o-code').value,t=`I put up ${fmt(s.score)} on Long ball drill (${cfgText(G.cfg)}). Same questions, your turn: ${URL_}#${c}`;
+  try{await navigator.clipboard.writeText(t);$('o-msg').textContent='Copied. Paste it in a text or group chat.'}catch{$('o-code').select();$('o-msg').textContent='Copying was blocked. The code is selected above, so copy it by hand.'}};
+$('o-pass').onclick=()=>{const g=G;opened({cfg:g.cfg,seed:g.seed,name:g.name,tl:g.tl},true)};
+
+// ---------- challenges ----------
+let C=null;
+function opened(c,pass){C={...c,pass};const s=tally(c.cfg,c.tl),old=!pass&&mem.get('runs',{})[cs(c.cfg)+c.seed+'|'+me()];
+  if(old){G={cfg:c.cfg,seed:c.seed,name:me(),tl:old.tl,miss:[],rival:{name:c.name,marks:s.marks,person:true}};
+    const own=JSON.stringify(old.tl)===JSON.stringify(c.tl);if(own)G.rival=null;results();$('o-sub').textContent=own?'This is your own challenge. Send it to someone else.':'You have already played these questions, so here is how the two runs compare.';return}
+  $('d-title').textContent=pass?`Beat ${c.name}. Same questions.`:`${c.name} is daring you`;$('d-score').textContent=fmt(s.score);
+  $('d-sub').textContent=`${s.right} right out of ${s.n}, longest streak ${s.top}.`;$('d-cfg').textContent=cfgText(c.cfg);$('nick2').value=pass?'':$('nick').value;$('nick2').placeholder=pass?'Challenger':'Slugger';show('dare')}
+$('d-go').onclick=()=>{let n=$('nick2').value.trim().slice(0,12);if(C.pass)n=n||'Challenger';else{if(n){$('nick').value=n;mem.set('nick',n)}n=me()}
+  start(C.cfg,C.seed,{name:C.name,marks:tally(C.cfg,C.tl).marks,person:true},n)};
+$('d-no').onclick=goHome;
+const tryCode=s=>{const c=dec(s);if(c.err){$('codeerr').textContent=c.err;return}$('codeerr').textContent='';$('code').value='';leave();stop();opened(c)};
+$('usecode').onclick=()=>tryCode($('code').value);$('code').onkeydown=e=>{if(e.key==='Enter')tryCode($('code').value)};
+const fromHash=()=>{if(location.hash.startsWith('#c-'))tryCode(location.hash.slice(1))};addEventListener('hashchange',fromHash);
+
+// ---------- live matches: presence only, nothing is stored ----------
+let room=null,roomState='wait',L=null,wanted=false; // L={code,host,pub,cfg,seed,rd,hostPeer,mine}
+const clean=p=>{const x=p.presence||{};return{peer:p.peer,tab:p.sameTab,g:/^[A-Z]{4}$/.test(x.g)?x.g:'',n:String(x.n||'Player').slice(0,12),h:x.h===true,pub:x.pub===true,cfg:typeof x.cfg==='string'&&/^[0-9a-z]{7}$/.test(x.cfg)?uncs(x.cfg):null,seed:Number.isInteger(x.seed)&&x.seed>=0?x.seed:0,rd:Number.isInteger(x.rd)?x.rd:0,st:['wait','play','done'].includes(x.st)?x.st:'wait',sc:Number.isFinite(x.sc)?Math.max(0,Math.min(99999,Math.round(x.sc))):0}};
+const people=()=>room?room.peers().filter(p=>p.kind==='viewer').map(clean):[];
+const table=()=>L?people().filter(p=>p.g===L.code&&p.rd===L.rd&&(p.tab||p.st!=='wait')).map(p=>({n:p.n,sc:p.tab?tally(G.cfg,G.tl).score:p.sc,st:p.tab?(G.done?'done':'play'):p.st,me:p.tab})).sort((a,b)=>b.sc-a.sc):[];
+const pres=o=>room?.presence(o).catch(()=>{});
+const sendLive=st=>{if(L&&G?.rival?.live)pres({st,sc:tally(G.cfg,G.tl).score})};
+function leave(){if(L)pres({g:null,h:null,pub:null,cfg:null,seed:null,rd:null,st:null,sc:null});L=null}
+function host(pub){const A='ABCDEFGHJKLMNPRSTUVWXYZ',code=Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('');L={code,host:true,cfg:{...cfg},rd:0};
+  pres({g:code,h:true,pub,cfg:cs(cfg),seed:0,rd:0,st:'wait',sc:0,n:me()});draw()}
+function join(code){const h=people().find(p=>p.h&&p.g===code&&!p.tab&&p.cfg);if(!h)return $('l-msg').textContent=`No match called ${code} is open right now.`;
+  L={code,host:false,cfg:h.cfg,rd:h.rd,hostPeer:h.peer};pres({g:code,h:null,pub:null,cfg:null,seed:null,rd:h.rd,st:'wait',sc:0,n:me()});draw()}
+function lobby(){show('live');if(L)pres({st:'wait'});draw()}
+function begin(c,seed,rd){L.rd=rd;L.cfg=c;pres({rd,seed:L.host?seed:null,st:'play',sc:0});start(c,seed,{live:true})}
+function draw(){if($('live').hidden)return;const on=roomState==='on';$('l-lobby').hidden=!on||!!L;$('l-room').hidden=!on||!L;$('l-title').textContent=L?'Waiting to start':'Live match';
+  if(roomState==='wait')$('l-msg').textContent='Connecting…';
+  else if(roomState==='off')$('l-msg').textContent='Live play works for signed-in Claude users this page was shared with by name. You can still compete with anyone: finish a drill and send the challenge link.';
+  else{const ps=people(),n=ps.filter(p=>!p.tab).length;
+    if(L){const h=L.host?1:ps.find(p=>p.peer===L.hostPeer&&p.g===L.code);const g=ps.filter(p=>p.g===L.code);$('l-c').textContent=L.code;$('l-cfg').textContent=cfgText(L.cfg);
+      $('l-peers').innerHTML=g.map(p=>`<li><b>${esc(p.n)}${p.tab?' (you)':''}</b><span class="soft">${p.h?'Host':p.st==='play'?'Still playing':'Ready'}</span></li>`).join('');
+      $('l-start').hidden=!L.host;$('l-start').disabled=g.length<2;$('l-msg').textContent=!h?'The host left. Go back and pick another match.':L.host?(g.length<2?'Share the code. You can start once someone joins.':'Everyone gets the same questions at the same moment.'):'The host starts the match.'}
+    else{$('l-msg').textContent=(n?`${n} other ${n===1?'person is':'people are'} on this page. `:'Nobody else is on this page yet. ')+'You host with the settings you picked: '+cfgText(cfg)+'.';
+      const o=ps.filter(p=>p.h&&p.pub&&!p.tab&&p.cfg&&p.st==='wait');$('l-open').innerHTML=o.map(p=>`<li><span><b>${esc(p.n)}</b><br><span class="soft">${esc(cfgText(p.cfg))}</span></span><button data-g="${p.g}">Join</button></li>`).join('')||'<li class="soft">None right now. Quick match opens one for you.</li>'}}}
+function heard(){if(L&&!L.host){const h=people().find(p=>p.peer===L.hostPeer&&p.g===L.code);if(h&&h.rd!==L.rd&&h.cfg&&(!G||G.done||!G.rival?.live||$('game').hidden))begin(h.cfg,h.seed,h.rd)}
+  draw();if(!$('over').hidden&&G?.rival?.live)results()}
+async function connect(){if(wanted)return;wanted=true;const t=setTimeout(()=>{if(roomState==='wait'){roomState='off';draw()}},12000);
+  try{room=await window.claude?.use?.('room')??null}catch{room=null}
+  if(!room){clearTimeout(t);roomState='off';return draw()}
+  const dead=()=>{roomState='off';room=null;L=null;draw()};
+  room.onPeers(heard,dead);room.onConnection(c=>{if(c){clearTimeout(t);roomState='on';draw()}},dead)}
+$('golive').onclick=()=>{connect();show('live');draw()};$('l-back').onclick=()=>{if(L){leave();draw()}else goHome()};
+$('l-new').onclick=()=>host(false);
+$('l-quick').onclick=()=>{const o=people().find(p=>p.h&&p.pub&&!p.tab&&p.cfg&&p.st==='wait');o?join(o.g):host(true)};
+$('l-join').onclick=()=>join($('l-code').value.trim().toUpperCase());$('l-open').onclick=e=>{const b=e.target.closest('[data-g]');if(b)join(b.dataset.g)};
+$('l-start').onclick=()=>begin(L.cfg,newSeed(),L.rd+1);
+
+$('yrs').textContent=Math.min(...R.map(r=>r.y))+' to '+MAXY;sync();rivalList();fromHash();
+}
+</script></body></html>
